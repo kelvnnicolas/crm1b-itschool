@@ -24,13 +24,29 @@ trap cleanup EXIT
 postgrest & children+=("$!")
 node tests/local-api.mjs & children+=("$!")
 node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 54919 & children+=("$!")
-for port in 54917 54918 54919; do
-  for i in {1..60}; do
-    if curl --silent -o /dev/null "http://127.0.0.1:$port/"; then break; fi
+
+wait_for_http() {
+  local url="$1" status child attempt
+  for attempt in {1..60}; do
+    for child in "${children[@]}"; do
+      if ! kill -0 "$child" 2>/dev/null; then
+        echo "Test service exited while waiting for $url" >&2
+        return 1
+      fi
+    done
+    if status=$(curl --silent --max-time 2 --output /dev/null --write-out '%{http_code}' "$url") && [[ "$status" == 200 ]]; then
+      return 0
+    fi
     sleep 0.5
   done
-  for child in "${children[@]}"; do kill -0 "$child"; done
-done
+  echo "Timed out waiting for $url (last HTTP status: $status)" >&2
+  return 1
+}
+
+# PostgREST can accept connections before its schema cache is ready.
+# Check the OpenAPI document through the same gateway as the backend tests.
+wait_for_http "$NEXT_PUBLIC_SUPABASE_URL/rest/v1/"
+wait_for_http "http://127.0.0.1:54919/login"
 npm run test:backend
 node tests/browser.mjs
 node tests/prototypes.mjs
