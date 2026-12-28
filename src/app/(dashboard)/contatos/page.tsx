@@ -1,182 +1,103 @@
-import { Search, Plus, MoreVertical, Edit, Trash2, Mail, Phone, Building2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import {
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell,
-  TableCaption,
-} from "@/components/ui/table";
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-} from "@/components/ui/dropdown-menu";
-import { getContacts, deleteContact } from "@/actions/contacts";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { getContacts } from "@/actions/contacts";
+import { DeleteContact } from "./delete-contact";
 
-interface ContactsPageProps {
+export default async function ContactsPage({
+  searchParams,
+}: {
   searchParams: Promise<{ search?: string; page?: string }>;
-}
-
-export default async function ContactsPage({ searchParams }: ContactsPageProps) {
+}) {
   const { search = "", page = "1" } = await searchParams;
-  const pageNum = parseInt(page, 10) || 1;
-
-  const { contacts, totalCount, totalPages } = await getContacts(search, pageNum);
-
+  const current = Math.max(1, parseInt(page, 10) || 1);
+  const { contacts, totalPages, totalCount } = await getContacts(
+    search,
+    current,
+  );
+  const url = (n: number) =>
+    "/contatos?search=" + encodeURIComponent(search) + "&page=" + n;
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Contatos</h1>
-          <p className="text-muted-foreground">
-            Gerencie seus contatos e leads
+    <div className="space-y-5">
+      <header className="flex flex-wrap gap-3 items-center justify-between">
+        <h1 className="text-2xl font-bold">Contatos</h1>
+        <Button asChild>
+          <Link href="/contatos/novo">Novo contato</Link>
+        </Button>
+      </header>
+      <form className="flex gap-2">
+        <input
+          className="bg-card px-3 border rounded-md min-w-0 w-96 text-sm"
+          type="search"
+          name="search"
+          aria-label="Filtrar contatos"
+          placeholder="Nome, e-mail, telefone ou empresa"
+          defaultValue={search}
+        />
+        <Button variant="outline">Buscar</Button>
+      </form>
+      <div className="overflow-x-auto bg-card rounded-xl shadow-sm">
+        <table className="w-full text-left text-sm whitespace-nowrap">
+          <thead className="text-muted-foreground">
+            <tr>
+              {["Nome", "E-mail", "Telefone", "Empresa", "Ações"].map((h) => (
+                <th className="p-4" key={h}>
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {contacts.map((c) => (
+              <tr key={c.id} className="border-t hover:bg-muted/40">
+                <td className="p-4 font-semibold">
+                  <Link
+                    className="hover:underline"
+                    href={"/contatos/" + c.id + "/editar"}
+                  >
+                    {c.name}
+                  </Link>
+                </td>
+                <td className="p-4">
+                  {c.email ? <a href={"mailto:" + c.email}>{c.email}</a> : "—"}
+                </td>
+                <td className="p-4">
+                  {c.phone ? <a href={"tel:" + c.phone}>{c.phone}</a> : "—"}
+                </td>
+                <td className="p-4">{c.company || "—"}</td>
+                <td className="p-4 space-x-4">
+                  <Link
+                    className="text-primary"
+                    href={"/contatos/" + c.id + "/editar"}
+                  >
+                    Editar
+                  </Link>
+                  <DeleteContact id={c.id} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {!contacts.length && (
+          <p className="p-6 text-muted-foreground">
+            Nenhum contato encontrado.
           </p>
-        </div>
-        <Link href="/contatos/novo">
-          <Button>
-            <Plus className="mr-2 h-4 w-4" />
-            Novo Contato
-          </Button>
-        </Link>
+        )}
       </div>
-
-      <div className="flex gap-4">
-        <form className="flex-1 max-w-md">
-          <Input
-            type="search"
-            name="search"
-            placeholder="Pesquisar contatos..."
-            defaultValue={search}
-            className="h-9"
-          />
-        </form>
+      <div className="flex items-center gap-4 text-sm">
+        <span>
+          {totalCount} {totalCount === 1 ? "contato" : "contatos"}
+        </span>
+        {current > 1 && (
+          <Link className="text-primary" href={url(current - 1)}>
+            Anterior
+          </Link>
+        )}
+        {current < totalPages && (
+          <Link className="text-primary" href={url(current + 1)}>
+            Próxima
+          </Link>
+        )}
       </div>
-
-      <Table>
-        <TableCaption>Lista de contatos cadastrados</TableCaption>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Nome</TableHead>
-            <TableHead>Email</TableHead>
-            <TableHead>Telefone</TableHead>
-            <TableHead>Empresa</TableHead>
-            <TableHead className="text-right">Ações</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {contacts.length === 0 ? (
-            <TableRow>
-              <TableCell colSpan={5} className="text-center py-8">
-                <p className="text-muted-foreground">
-                  {search
-                    ? "Nenhum contato encontrado com esse termo"
-                    : "Nenhum contato cadastrado"}
-                </p>
-              </TableCell>
-            </TableRow>
-          ) : (
-            contacts.map((contact) => (
-              <TableRow key={contact.id}>
-                <TableCell className="font-medium">{contact.name}</TableCell>
-                <TableCell>
-                  {contact.email ? (
-                    <a href={`mailto:${contact.email}`} className="text-blue-500 hover:underline">
-                      <Mail className="inline mr-1 h-3 w-3" />
-                      {contact.email}
-                    </a>
-                  ) : (
-                    <span className="text-muted-foreground">-</span>
-                  )}
-                </TableCell>
-                <TableCell>
-                  {contact.phone ? (
-                    <a href={`tel:${contact.phone}`} className="text-blue-500 hover:underline">
-                      <Phone className="inline mr-1 h-3 w-3" />
-                      {contact.phone}
-                    </a>
-                  ) : (
-                    <span className="text-muted-foreground">-</span>
-                  )}
-                </TableCell>
-                <TableCell>
-                  {contact.company ? (
-                    <>
-                      <Building2 className="inline mr-1 h-3 w-3" />
-                      {contact.company}
-                    </>
-                  ) : (
-                    <span className="text-muted-foreground">-</span>
-                  )}
-                </TableCell>
-                <TableCell className="text-right">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger>
-                      <Button variant="ghost" size="icon">
-                        <MoreVertical className="h-4 w-4" />
-                        <span className="sr-only">Ações</span>
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem>
-                        <Link href={`/contatos/${contact.id}/editar`}>
-                          <Edit className="mr-2 h-4 w-4" />
-                          Editar
-                        </Link>
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem
-                        className="text-destructive focus:text-destructive"
-                        onClick={async () => {
-                          if (confirm("Tem certeza que deseja excluir este contato?")) {
-                            const result = await deleteContact(contact.id);
-                            if (result.error) {
-                              alert(result.error);
-                            } else {
-                              window.location.reload();
-                            }
-                          }
-                        }}
-                      >
-                        <Trash2 className="mr-2 h-4 w-4" />
-                        Excluir
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </TableCell>
-              </TableRow>
-            ))
-          )}
-        </TableBody>
-      </Table>
-
-      {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-2">
-          {pageNum > 1 && (
-            <Link href={`/contatos?search=${encodeURIComponent(search)}&page=${pageNum - 1}`}>
-              <Button variant="outline" size="sm">
-                Anterior
-              </Button>
-            </Link>
-          )}
-          <span className="text-sm text-muted-foreground">
-            Página {pageNum} de {totalPages} ({totalCount} total)
-          </span>
-          {pageNum < totalPages && (
-            <Link href={`/contatos?search=${encodeURIComponent(search)}&page=${pageNum + 1}`}>
-              <Button variant="outline" size="sm">
-                Próxima
-              </Button>
-            </Link>
-          )}
-        </div>
-      )}
     </div>
   );
 }

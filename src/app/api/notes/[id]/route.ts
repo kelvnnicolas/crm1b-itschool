@@ -1,47 +1,19 @@
-import { createClient } from "@/lib/supabase/server";
-import { NextRequest, NextResponse } from "next/server";
+import { updateNote, deleteNote } from "@/actions/notes";
+import { session } from "@/lib/supabase/server";
 
-export async function PATCH(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const supabase = await createClient();
-  const { id } = await params;
-  const formData = await request.formData();
-
-  const content = formData.get("content") as string;
-
-  if (!content) {
-    return NextResponse.json(
-      { error: "Conteúdo é obrigatório" },
-      { status: 400 }
-    );
-  }
-
-  const { error } = await supabase
-    .from("notes")
-    .update({ content })
-    .eq("id", id);
-
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
-  }
-
-  return NextResponse.json({ success: true });
+type Context = { params: Promise<{ id: string }> };
+export async function PATCH(request: Request, { params }: Context) {
+  if (!(await session()))
+    return Response.json({ error: "Perfil necessário." }, { status: 403 });
+  const form = await request.formData().catch(() => null);
+  if (!form)
+    return Response.json({ error: "Formulário inválido." }, { status: 400 });
+  const result = await updateNote((await params).id, form);
+  return Response.json(result, { status: result.status ?? 200 });
 }
-
-export async function DELETE(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const supabase = await createClient();
-  const { id } = await params;
-
-  const { error } = await supabase.from("notes").delete().eq("id", id);
-
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
-  }
-
-  return NextResponse.json({ success: true });
+export async function DELETE(_: Request, { params }: Context) {
+  if (!(await session()))
+    return Response.json({ error: "Perfil necessário." }, { status: 403 });
+  const result = await deleteNote((await params).id);
+  return Response.json(result, { status: result.status ?? 200 });
 }

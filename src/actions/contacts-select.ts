@@ -1,9 +1,9 @@
 "use server";
 
-import { createClient } from "@/lib/supabase/server";
+import { requireSession } from "@/lib/supabase/server";
 
 export async function getContactsForSelect() {
-  const supabase = await createClient();
+  const { db: supabase } = await requireSession();
   const { data, error } = await supabase
     .from("contacts")
     .select("id, name, email, company")

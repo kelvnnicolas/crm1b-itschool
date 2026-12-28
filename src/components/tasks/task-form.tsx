@@ -1,14 +1,11 @@
 "use client";
-
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import Link from "next/link";
 
-interface TaskFormProps {
+interface Props {
   initialData?: {
     title: string;
     description: string;
@@ -18,172 +15,138 @@ interface TaskFormProps {
     entity_type: string;
     entity_id: string;
   };
-  action: (formData: FormData) => Promise<{ error?: string }>;
+  action: (form: FormData) => Promise<{ error?: string }>;
   profiles: { id: string; full_name: string | null }[];
   contacts: { id: string; name: string }[];
   leads: { id: string; title: string }[];
 }
 
-export function TaskForm({ initialData, action, profiles, contacts, leads }: TaskFormProps) {
-  const router = useRouter();
-  const [error, setError] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [entityType, setEntityType] = useState<string>(initialData?.entity_type || "");
-  const [entityId, setEntityId] = useState<string>(initialData?.entity_id || "");
-  const [status, setStatus] = useState<string>(initialData?.status || "pending");
-  const [assignedTo, setAssignedTo] = useState<string>(initialData?.assigned_to || "");
+function localTime(value?: string) {
+  if (!value) return "";
+  const d = new Date(value);
+  return new Date(d.getTime() - 3 * 3600000).toISOString().slice(0, 16);
+}
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setError(null);
-
-    const formData = new FormData(e.currentTarget);
-    formData.set("entity_type", entityType);
-    formData.set("entity_id", entityId);
-    formData.set("status", status);
-    formData.set("assigned_to", assignedTo);
-
-    const result = await action(formData);
-
-    if (result.error) {
-      setError(result.error);
-      setIsSubmitting(false);
-    } else {
-      router.refresh();
-    }
-  };
-
+export function TaskForm({
+  initialData: t,
+  action,
+  profiles,
+  contacts,
+  leads,
+}: Props) {
+  const [type, setType] = useState(t?.entity_type ?? "");
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const select = "w-full border p-2 rounded-md bg-card";
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form
+      className="text-sm space-y-4"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setSaving(true);
+        const form = new FormData(e.currentTarget);
+        const due = form.get("due_date");
+        if (due) form.set("due_date", due + ":00-03:00");
+        try {
+          const result = await action(form);
+          if (result?.error) setError(result.error);
+        } finally {
+          setSaving(false);
+        }
+      }}
+    >
       {error && (
-        <div className="rounded-md bg-destructive/10 p-4 text-sm text-destructive">
+        <p className="text-destructive" role="alert">
           {error}
-        </div>
+        </p>
       )}
-
-      <div className="space-y-2">
-        <Label htmlFor="title">Título *</Label>
+      <label className="grid gap-2">
+        Título
+        <Input name="title" defaultValue={t?.title} required />
+      </label>
+      <label className="grid gap-2">
+        Descrição
+        <Textarea name="description" defaultValue={t?.description} />
+      </label>
+      <label className="grid gap-2">
+        Vencimento (Brasília)
         <Input
-          id="title"
-          name="title"
-          placeholder="Título da tarefa"
-          defaultValue={initialData?.title || ""}
-          required
+          type="datetime-local"
+          name="due_date"
+          defaultValue={localTime(t?.due_date)}
         />
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="description">Descrição</Label>
-        <Textarea
-          id="description"
-          name="description"
-          placeholder="Detalhes da tarefa"
-          defaultValue={initialData?.description || ""}
-          rows={4}
-        />
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-2">
-        <div className="space-y-2">
-          <Label htmlFor="due_date">Data de Vencimento</Label>
-          <Input
-            id="due_date"
-            name="due_date"
-            type="date"
-            defaultValue={initialData?.due_date?.split("T")[0] || ""}
-          />
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="status">Status</Label>
-          <Select value={status} onValueChange={(v: unknown) => setStatus((v as string | null) || "pending")}>
-            <SelectTrigger>
-              <SelectValue placeholder="Selecione o status" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="pending">Pendente</SelectItem>
-              <SelectItem value="completed">Concluída</SelectItem>
-              <SelectItem value="cancelled">Cancelada</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="assigned_to">Responsável</Label>
-        <Select value={assignedTo} onValueChange={(v: unknown) => setAssignedTo((v as string | null) || "")}>
-          <SelectTrigger>
-            <SelectValue placeholder="Selecione o responsável" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="">Nenhum</SelectItem>
-            {profiles.map((profile) => (
-              <SelectItem key={profile.id} value={profile.id}>
-                {profile.full_name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div className="space-y-2">
-        <Label>Relacionado a (opcional)</Label>
-        <div className="space-y-2">
-          <Select value={entityType} onValueChange={(v: unknown) => {
-            setEntityType((v as string | null) || "");
-            setEntityId("");
-          }}>
-            <SelectTrigger>
-              <SelectValue placeholder="Tipo de relacionamento" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="">Nenhum</SelectItem>
-              <SelectItem value="contact">Contato</SelectItem>
-              <SelectItem value="lead">Lead</SelectItem>
-            </SelectContent>
-          </Select>
-
-          {entityType === "contact" && (
-            <Select value={entityId} onValueChange={(v: unknown) => setEntityId((v as string | null) || "")}>
-              <SelectTrigger>
-                <SelectValue placeholder="Selecione um contato" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="">Nenhum</SelectItem>
-                {contacts.map((contact) => (
-                  <SelectItem key={contact.id} value={contact.id}>
-                    {contact.name}
-                  </SelectItem>
+      </label>
+      <label className="grid gap-2">
+        Status
+        <select
+          className={select}
+          name="status"
+          defaultValue={t?.status || "pending"}
+        >
+          <option value="pending">Pendente</option>
+          <option value="completed">Concluída</option>
+          <option value="cancelled">Cancelada</option>
+        </select>
+      </label>
+      <label className="grid gap-2">
+        Responsável
+        <select
+          className={select}
+          name="assigned_to"
+          defaultValue={t?.assigned_to}
+        >
+          <option value="">Sem responsável</option>
+          {profiles.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.full_name || "Sem nome"}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="grid gap-2">
+        Relacionar a
+        <select
+          className={select}
+          name="entity_type"
+          value={type}
+          onChange={(e) => setType(e.target.value)}
+        >
+          <option value="">Sem vínculo</option>
+          <option value="contact">Contato</option>
+          <option value="lead">Lead</option>
+        </select>
+      </label>
+      {type && (
+        <label className="grid gap-2">
+          {type === "contact" ? "Contato" : "Lead"}
+          <select
+            className={select}
+            name="entity_id"
+            key={type}
+            required
+            defaultValue={t?.entity_type === type ? t.entity_id : ""}
+          >
+            <option value="">Selecione</option>
+            {type === "contact"
+              ? contacts.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))
+              : leads.map((l) => (
+                  <option key={l.id} value={l.id}>
+                    {l.title}
+                  </option>
                 ))}
-              </SelectContent>
-            </Select>
-          )}
-
-          {entityType === "lead" && (
-            <Select value={entityId} onValueChange={(v: unknown) => setEntityId((v as string | null) || "")}>
-              <SelectTrigger>
-                <SelectValue placeholder="Selecione um lead" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="">Nenhum</SelectItem>
-                {leads.map((lead) => (
-                  <SelectItem key={lead.id} value={lead.id}>
-                    {lead.title}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          )}
-        </div>
-      </div>
-
-      <div className="flex justify-end gap-4 pt-4 border-t">
-        <Button type="button" variant="outline" onClick={() => router.back()}>
-          Cancelar
+          </select>
+        </label>
+      )}
+      <div className="flex justify-end gap-3">
+        <Button asChild variant="outline">
+          <Link href="/tarefas">Cancelar</Link>
         </Button>
-        <Button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Salvando..." : "Salvar"}
+        <Button type="submit" disabled={saving}>
+          Salvar
         </Button>
       </div>
     </form>

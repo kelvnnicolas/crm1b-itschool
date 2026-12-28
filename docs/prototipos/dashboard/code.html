@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><title>Dashboard · NexusCRM · Demonstração</title><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"surface-container-highest":"#dae2fd","on-error-container":"#93000a","outline":"#737686","on-primary-fixed":"#00174b","on-error":"#ffffff","secondary-container":"#8455ef","on-primary-container":"#eeefff","surface-container":"#eaedff","on-secondary-fixed-variant":"#5516be","on-background":"#131b2e","tertiary-fixed-dim":"#89ceff","surface-tint":"#0053db","on-surface":"#131b2e","surface":"#faf8ff","on-secondary-container":"#fffbff","on-primary-fixed-variant":"#003ea8","primary-container":"#2563eb","primary-fixed":"#dbe1ff","outline-variant":"#c3c6d7","surface-container-high":"#e2e7ff","primary-fixed-dim":"#b4c5ff","inverse-primary":"#b4c5ff","on-tertiary":"#ffffff","on-tertiary-container":"#e4f2ff","secondary-fixed-dim":"#d0bcff","error-container":"#ffdad6","on-secondary":"#ffffff","tertiary":"#005a82","on-primary":"#ffffff","surface-bright":"#faf8ff","surface-dim":"#d2d9f4","secondary":"#6b38d4","inverse-surface":"#283044","background":"#faf8ff","on-tertiary-fixed":"#001e2f","tertiary-fixed":"#c9e6ff","on-tertiary-fixed-variant":"#004c6e","inverse-on-surface":"#eef0ff","secondary-fixed":"#e9ddff","error":"#ba1a1a","on-surface-variant":"#434655","tertiary-container":"#0074a6","on-secondary-fixed":"#23005c","surface-container-low":"#f2f3ff","surface-variant":"#dae2fd","surface-container-lowest":"#ffffff","primary":"#004ac6"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-lg":"1.25rem","margin":"1.5rem","space-md":"0.75rem","space-xl":"2rem","margin-mobile":"1rem","gutter-compact":"0.75rem","space-sm":"0.5rem","space-xs":"0.25rem","gutter":"1rem"},"fontFamily":{"label-sm":["Inter"],"headline-lg":["Inter"],"headline-sm":["Inter"],"headline-md":["Inter"],"body-md":["Inter"],"body-sm":["Inter"],"headline-xl":["Inter"],"label-md":["Inter"],"caption":["Inter"],"body-lg":["Inter"],"headline-xl-mobile":["Inter"]},"fontSize":{"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-sm":["15px",{"lineHeight":"22px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-md":["18px",{"lineHeight":"26px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-md":["13px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"400"}],"headline-xl":["30px",{"lineHeight":"38px","letterSpacing":"-0.025em","fontWeight":"700"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"-0.005em","fontWeight":"500"}],"caption":["10px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"500"}],"body-lg":["15px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"400"}],"headline-xl-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"700"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-lowest border-r border-outline-variant/50 z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="p-space-md border-b border-outline-variant/30"><div class="flex items-center justify-between p-space-xs rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer group"><div class="flex items-center gap-space-sm min-w-0"><img alt="NexusCRM Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/AEtjO1UR8AWVF4lYK3vva-B4uLnzK4gBk_Um2fe9Y8U3P-03nqtoTTBcU62Yk2Ux7rB2cTxtLHYhMI_13qKU_9VRv4cn8rmrDnSk3UhNNcB-2ddQdjEEs9uN39-C-GULM99geqNKoULGC0kFEEBvxQYKbKLWNUB5a7c644m0mp8BM3r0JocfGMcOOnY3jL-mn90gW4DnEDg70oX9uP1_FBaAHRmH1aT2u87z8VLo_ZQdy8L5iW0zl83N0JBveO4"/><div class="flex flex-col min-w-0 text-left"><span class="font-label-md text-label-md text-on-surface truncate">TechSchool Hub</span><span class="font-caption text-caption text-primary flex items-center gap-1 font-semibold uppercase tracking-wider">Educação</span></div></div><span class="material-symbols-outlined text-outline group-hover:text-on-surface text-[18px]">unfold_more</span></div></div><div class="px-space-md py-space-sm"><div class="px-space-xs py-space-xs text-outline font-caption text-caption uppercase tracking-wider font-semibold">CORE CRM</div><nav class="flex flex-col gap-0.5 mt-1" data-active-classes="bg-primary text-on-primary font-label-md"><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg transition-colors bg-primary text-on-primary font-label-md" data-path="dashboard" href="../dashboard/code.html"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="contatos" href="../contatos/code.html"><span class="material-symbols-outlined text-[18px]">person</span><span>Contatos</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="leads" href="../pipeline_kanban/code.html"><span class="material-symbols-outlined text-[18px]">filter_alt</span><span>Leads</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="pipeline-kanban" href="../pipeline_kanban/code.html"><span class="material-symbols-outlined text-[18px]">view_kanban</span><span>Pipeline Kanban</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="tarefas" href="../dashboard/code.html#taskListContainer"><span class="material-symbols-outlined text-[18px]">check_circle</span><span>Tarefas</span></a><span class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="notas" aria-disabled="true" title="Indisponível no protótipo"><span class="material-symbols-outlined text-[18px]">description</span><span>Notas</span></span><span class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="relatorios" aria-disabled="true" title="Indisponível no protótipo"><span class="material-symbols-outlined text-[18px]">bar_chart</span><span>Relatórios</span></span></nav></div><div class="px-space-md py-space-sm border-t border-outline-variant/30"><div class="flex items-center justify-between px-space-xs py-space-xs"><span class="text-outline font-caption text-caption uppercase tracking-wider font-semibold">MÓDULO ATIVO</span><span class="px-1.5 py-0.5 rounded-full bg-secondary-container/10 text-secondary font-caption text-caption font-semibold">EdTech</span></div><nav class="flex flex-col gap-0.5 mt-1" data-active-classes="bg-primary text-on-primary font-label-md"><span class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="cursos" aria-disabled="true" title="Indisponível no protótipo"><span class="material-symbols-outlined text-[18px]">school</span><span>Cursos</span></span><span class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="turmas" aria-disabled="true" title="Indisponível no protótipo"><span class="material-symbols-outlined text-[18px]">groups</span><span>Turmas</span></span><span class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="alunos" aria-disabled="true" title="Indisponível no protótipo"><span class="material-symbols-outlined text-[18px]">badge</span><span>Alunos</span></span><span class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="matriculas" aria-disabled="true" title="Indisponível no protótipo"><span class="material-symbols-outlined text-[18px]">how_to_reg</span><span>Matrículas</span></span><span class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="professores" aria-disabled="true" title="Indisponível no protótipo"><span class="material-symbols-outlined text-[18px]">co_present</span><span>Professores</span></span></nav></div><div class="px-space-md py-space-sm border-t border-outline-variant/30"><div class="px-space-xs py-space-xs text-outline font-caption text-caption uppercase tracking-wider font-semibold">SISTEMA</div><nav class="flex flex-col gap-0.5 mt-1" data-active-classes="bg-primary text-on-primary font-label-md"><span class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="configuracoes" aria-disabled="true" title="Indisponível no protótipo"><span class="material-symbols-outlined text-[18px]">settings</span><span>Configurações</span></span><span class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="usuarios-e-permissoes" aria-disabled="true" title="Indisponível no protótipo"><span class="material-symbols-outlined text-[18px]">manage_accounts</span><span>Usuários &amp; Permissões</span></span><span class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="integracoes" aria-disabled="true" title="Indisponível no protótipo"><span class="material-symbols-outlined text-[18px]">hub</span><span>Integrações</span></span></nav></div></div><div class="p-space-md border-t border-outline-variant/30 flex flex-col gap-space-sm"><div class="bg-surface-container-low p-space-sm rounded-xl"><div class="flex justify-between items-center text-outline font-caption text-caption mb-1"><span>Armazenamento</span><span>72%</span></div><div class="w-full bg-outline-variant/40 h-1.5 rounded-full overflow-hidden"><div class="bg-primary h-full w-[72%]"></div></div></div><span class="flex items-center gap-space-sm px-space-sm py-1 rounded-lg text-outline hover:text-on-surface font-label-md text-label-md transition-colors" aria-disabled="true" title="Indisponível no protótipo"><span class="material-symbols-outlined text-[18px]">help_outline</span><span>Ajuda &amp; Docs</span></span><div class="pt-space-xs border-t border-outline-variant/30 flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMmKm01RfDko3QQgB8souH7rkw9mnAPfvWOXvG7ES6WxImE2-t7jKqJW8UFk22J2uLbk8ahjgEPFHwPOQ1eyb44Ph0hB-5u5Tbe2ys7-jxOvnxIzKwvD7q-bXVcE0aSMTMh5HSpKHKZKG91_4uyjkhz1LMkrsxx1_9xjpJcQBsK6qyaWhnEVHjJEOiFvH7lbW6uSD1pIFD5e_U-xUyloOY9PK0oEnQ5R0A1ROmfs4P-U1aQ2otpYz-"/><div class="flex flex-col min-w-0"><span class="font-label-md text-label-md text-on-surface truncate font-semibold">Gabriel Vasconcelos</span><span class="font-caption text-caption text-outline truncate">Administrador</span></div></div><button class="p-1 text-outline hover:text-on-surface rounded-lg transition-colors"><span class="material-symbols-outlined text-[18px]">more_vert</span></button></div></div></aside><div class="pl-[260px]"><header class="fixed top-0 left-[260px] right-0 h-14 bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant/50 z-40 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-md min-w-0"><div class="flex items-center gap-1.5 font-label-md text-label-md text-outline"><span class="hover:text-on-surface cursor-pointer">Workspace</span><span class="material-symbols-outlined text-[14px]">chevron_right</span><span class="text-on-surface font-semibold truncate">CRM Geral</span></div><span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-caption text-caption font-semibold uppercase tracking-wider">Produção</span></div><div class="flex-1 max-w-md mx-space-lg"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-2.5 text-outline text-[18px]">search</span><input class="w-full pl-8 pr-12 py-1.5 text-body-sm font-body-sm bg-surface-container-low border border-outline-variant/40 rounded-lg text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:bg-surface-container-lowest transition-all" placeholder="Pesquisar contatos, leads, empresas... (⌘K)" type="text"/><kbd class="absolute right-2.5 px-1.5 py-0.5 text-[10px] font-semibold text-outline bg-surface-container-high rounded border border-outline-variant/50">⌘K</kbd></div></div><div class="flex items-center gap-space-sm"><div class="relative"><button class="h-8 px-space-md bg-primary text-on-primary rounded-lg font-label-md text-label-md flex items-center gap-1 shadow-sm hover:bg-primary-container transition-all active:scale-[0.99]"><span class="material-symbols-outlined text-[16px]">add</span><span>Novo</span><span class="material-symbols-outlined text-[16px]">expand_more</span></button></div><button class="relative p-1.5 text-outline hover:text-on-surface rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span></button><div class="h-4 w-px bg-outline-variant/50 mx-1"></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover cursor-pointer hover:ring-2 hover:ring-primary/20 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMmKm01RfDko3QQgB8souH7rkw9mnAPfvWOXvG7ES6WxImE2-t7jKqJW8UFk22J2uLbk8ahjgEPFHwPOQ1eyb44Ph0hB-5u5Tbe2ys7-jxOvnxIzKwvD7q-bXVcE0aSMTMh5HSpKHKZKG91_4uyjkhz1LMkrsxx1_9xjpJcQBsK6qyaWhnEVHjJEOiFvH7lbW6uSD1pIFD5e_U-xUyloOY9PK0oEnQ5R0A1ROmfs4P-U1aQ2otpYz-"/></div></header><main class="w-full pt-14 bg-background min-h-screen px-space-lg py-space-lg"><div class="flex flex-col w-full">
+<!-- Top Operational Banner & Visual Context -->
+<div class="relative w-full rounded-2xl overflow-hidden bg-surface-container-low mb-space-lg shadow-sm">
+<div class="absolute inset-0 opacity-15 pointer-events-none mix-blend-multiply">
+<img alt="" class="w-full h-full object-cover" data-alt="Modern technical software enterprise dashboard architecture, abstract clean isometric geometry with minimal lighting in cool indigo, slate, and royal blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuo5CKsfoNZ7FofTedVo_i8jkEeuRXTGdMZ1B9y1FiZCyi26XWjqmcg6rB_9csSrYAUFnbp32q-ddiDPRVHU4t-41Nmx3-5TO0nBB3twWZBYzZVv56zgAo1-lTi4I5yud0WSFpIHb7U79Uqg0Q1Hg5HfXkGa2ZbqLkMZ8Sxm0_8Jb0fF8f06s-fdcGNKKt_-usUTS4Djh1GBFJpPjbTAqnFF3qGCC4jkGz0M5STHqZf0QqeChIPVpy"/>
+</div>
+<div class="relative z-10 p-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs mb-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-caption text-caption text-primary uppercase font-bold tracking-widest">Painel Telemetria</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Visão Geral Operacional</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
+          Acompanhamento de performance comercial, conversões de leads e atividades do dia.
+        </p>
+</div>
+<!-- Action Controls Group -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Date Filter Toggle -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest shadow-sm text-on-surface cursor-pointer hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[16px] text-outline">calendar_today</span>
+<span class="font-label-md text-label-md font-medium">Últimos 30 dias</span>
+<span class="material-symbols-outlined text-[14px] text-outline">expand_more</span>
+</div>
+<!-- Domain Segment Pill Switcher -->
+<div class="inline-flex p-0.5 rounded-lg bg-surface-container-high">
+<button class="px-2.5 py-1 rounded-md bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-xs transition-colors">
+            Geral / EdTech
+          </button>
+<button class="px-2.5 py-1 rounded-md text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors">
+            B2B Corp
+          </button>
+</div>
+<!-- Export CTA Button -->
+<button class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md shadow-sm hover:bg-primary-container active:scale-[0.98] transition-all" id="exportReportBtn">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Exportar tarefas</span>
+</button>
+</div>
+</div>
+</div>
+<!-- SECTION 1: KPI Telemetry Grid (4 Cards) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-lg">
+<!-- KPI 1: Novos Leads -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between hover:shadow-md transition-all group">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Novos Leads</span>
+<div class="w-7 h-7 rounded-lg bg-surface-container-low flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">group_add</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface font-bold tracking-tight">284</span>
+<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-surface-container-highest text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">trending_up</span>+18.4%
+          </span>
+</div>
+</div>
+<!-- Sparkline Inline SVG -->
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="font-caption text-caption text-outline">vs mês anterior</span>
+<svg class="w-20 h-6 text-primary" fill="none" viewbox="0 0 80 24">
+<path d="M2 18 L18 16 L34 19 L50 9 L66 12 L78 3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M2 18 L18 16 L34 19 L50 9 L66 12 L78 3 V24 H2 Z" fill="currentColor" fill-opacity="0.08"></path>
+</svg>
+</div>
+</div>
+<!-- KPI 2: Leads em Negociação -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between hover:shadow-md transition-all group">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Leads em Negociação</span>
+<div class="w-7 h-7 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface font-bold tracking-tight">R$ 428.5k</span>
+<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-surface-container-highest text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">trending_up</span>+7.2%
+          </span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="font-caption text-caption text-outline">62 deals no pipeline</span>
+<svg class="w-20 h-6 text-secondary" fill="none" viewbox="0 0 80 24">
+<path d="M2 20 L20 17 L38 12 L56 14 L78 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M2 20 L20 17 L38 12 L56 14 L78 4 V24 H2 Z" fill="currentColor" fill-opacity="0.08"></path>
+</svg>
+</div>
+</div>
+<!-- KPI 3: Taxa de Conversão -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between hover:shadow-md transition-all group">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Taxa de Conversão</span>
+<div class="w-7 h-7 rounded-lg bg-surface-container-low flex items-center justify-center text-tertiary group-hover:bg-tertiary group-hover:text-on-tertiary transition-colors">
+<span class="material-symbols-outlined text-[18px]">auto_graph</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface font-bold tracking-tight">24.8%</span>
+<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-surface-container-high text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">arrow_upward</span>+3.1%
+          </span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="font-caption text-caption text-outline">Meta mensal: 21.0%</span>
+<div class="w-20 bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-[88%] rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- KPI 4: Receita Projetada (MRR) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between hover:shadow-md transition-all group">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Receita Projetada (MRR)</span>
+<div class="w-7 h-7 rounded-lg bg-surface-container-low flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">insights</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface font-bold tracking-tight">R$ 89.4k</span>
+<span class="font-caption text-caption text-outline">/mês</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="inline-flex items-center gap-0.5 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">north_east</span> +12.5% MoM
+        </span>
+<svg class="w-20 h-6 text-primary" fill="none" viewbox="0 0 80 24">
+<path d="M2 22 L22 18 L42 15 L62 9 L78 2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M2 22 L22 18 L42 15 L62 9 L78 2 V24 H2 Z" fill="currentColor" fill-opacity="0.12"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- SECTION 2: Visual Analytics Section (Funnel Chart & Target Progress) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md mb-space-lg">
+<!-- Left: Funil de Vendas Interativo (7 cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Funil de Vendas &amp; Pipeline</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Taxa de passagem e retenção por estágio de atendimento</p>
+</div>
+<span class="font-caption text-caption px-2 py-0.5 rounded-full bg-surface-container text-outline uppercase font-semibold">Tempo real</span>
+</div>
+<!-- Funnel Breakdown Bars -->
+<div class="flex flex-col gap-2.5 my-space-xs">
+<!-- Stage 1 -->
+<div class="flex flex-col">
+<div class="flex justify-between items-center text-body-sm font-label-md mb-1">
+<span class="text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span> Lead Recebido
+            </span>
+<div class="flex items-center gap-2">
+<span class="text-on-surface font-semibold">340 leads</span>
+<span class="font-caption text-caption text-outline">100%</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-low h-3 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[100%] rounded-full transition-all duration-500"></div>
+</div>
+</div>
+<!-- Stage 2 -->
+<div class="flex flex-col">
+<div class="flex justify-between items-center text-body-sm font-label-md mb-1">
+<span class="text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary/80"></span> Contato Realizado
+            </span>
+<div class="flex items-center gap-2">
+<span class="text-on-surface font-semibold">215 leads</span>
+<span class="font-caption text-caption text-primary">63.2% conv.</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-low h-3 rounded-full overflow-hidden">
+<div class="bg-primary/80 h-full w-[63.2%] rounded-full transition-all duration-500"></div>
+</div>
+</div>
+<!-- Stage 3 -->
+<div class="flex flex-col">
+<div class="flex justify-between items-center text-body-sm font-label-md mb-1">
+<span class="text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary/70"></span> Qualificação
+            </span>
+<div class="flex items-center gap-2">
+<span class="text-on-surface font-semibold">142 leads</span>
+<span class="font-caption text-caption text-primary">66.0% conv.</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-low h-3 rounded-full overflow-hidden">
+<div class="bg-primary/70 h-full w-[41.7%] rounded-full transition-all duration-500"></div>
+</div>
+</div>
+<!-- Stage 4 -->
+<div class="flex flex-col">
+<div class="flex justify-between items-center text-body-sm font-label-md mb-1">
+<span class="text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Proposta Enviada
+            </span>
+<div class="flex items-center gap-2">
+<span class="text-on-surface font-semibold">78 propostas</span>
+<span class="font-caption text-caption text-secondary">54.9% conv.</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-low h-3 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[22.9%] rounded-full transition-all duration-500"></div>
+</div>
+</div>
+<!-- Stage 5 -->
+<div class="flex flex-col">
+<div class="flex justify-between items-center text-body-sm font-label-md mb-1">
+<span class="text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span> Negociação
+            </span>
+<div class="flex items-center gap-2">
+<span class="text-on-surface font-semibold">42 contas</span>
+<span class="font-caption text-caption text-secondary">53.8% conv.</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-low h-3 rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full w-[12.3%] rounded-full transition-all duration-500"></div>
+</div>
+</div>
+<!-- Stage 6 -->
+<div class="flex flex-col">
+<div class="flex justify-between items-center text-body-sm font-label-md mb-1">
+<span class="text-on-surface flex items-center gap-1.5 font-bold">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Ganho / Matrículas Fechadas
+            </span>
+<div class="flex items-center gap-2">
+<span class="text-tertiary font-bold">31 contratos</span>
+<span class="font-caption text-caption text-tertiary font-bold">73.8% conv.</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-low h-3 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-[9.1%] rounded-full transition-all duration-500"></div>
+</div>
+</div>
+</div>
+<!-- Funnel Quick Summary Footer -->
+<div class="mt-space-md pt-space-sm bg-surface-container-low rounded-lg p-space-sm flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">verified</span>
+<span class="font-label-md text-label-md text-on-surface">Ciclo Médio de Fechamento:</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">14.2 dias</span>
+</div>
+<span class="font-caption text-caption text-outline">Dropoff máximo em Proposta (-45.1%)</span>
+</div>
+</div>
+<!-- Right: Metas do Mês & Distribuição de Receita (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Metas &amp; Distribuição</h2>
+<span class="font-caption text-caption text-outline">EdTech &amp; B2B</span>
+</div>
+<!-- Circular Progress Goal & Highlight -->
+<div class="flex items-center gap-space-lg p-space-md rounded-xl bg-surface-container-low mb-space-md">
+<div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+<!-- Progress Ring SVG -->
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-high" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="82, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<div class="absolute flex flex-col items-center justify-center">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">82%</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Meta de Vendas Global</span>
+<span class="font-caption text-caption text-outline mb-1">R$ 164.000 / R$ 200.000 atingidos</span>
+<span class="font-label-sm text-label-sm text-primary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">timer</span> Falta 18% para bater cota
+            </span>
+</div>
+</div>
+<!-- Distribution Breakdown by Module -->
+<div class="space-y-space-sm">
+<span class="font-caption text-caption text-outline uppercase font-semibold tracking-wider">Mix de Receita por Solução</span>
+<!-- Item 1: Formações Tech -->
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-3 h-3 rounded-sm bg-primary shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate font-medium">Formações Tech</span>
+<span class="font-caption text-caption text-outline">Matrículas B2C &amp; Bootcamp</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-on-surface font-bold">54%</span>
+<p class="font-caption text-caption text-outline">R$ 48.270</p>
+</div>
+</div>
+<!-- Item 2: Cursos Corporativos -->
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-3 h-3 rounded-sm bg-secondary shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate font-medium">Cursos Corporativos</span>
+<span class="font-caption text-caption text-outline">Contratos In-Company</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-on-surface font-bold">31%</span>
+<p class="font-caption text-caption text-outline">R$ 27.710</p>
+</div>
+</div>
+<!-- Item 3: Mentorias VIP -->
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-3 h-3 rounded-sm bg-tertiary shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate font-medium">Mentorias VIP</span>
+<span class="font-caption text-caption text-outline">Acompanhamento Executivo</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-on-surface font-bold">15%</span>
+<p class="font-caption text-caption text-outline">R$ 13.420</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Segment Footnote -->
+<div class="mt-space-md pt-space-xs flex justify-between text-outline font-caption text-caption">
+<span>Base ativa: 320 alunos</span>
+<span class="text-primary cursor-pointer hover:underline">Ver detalhes da turma →</span>
+</div>
+</div>
+</div>
+<!-- SECTION 3: Operational Row (Tasks & Activity Feed) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Left: Tarefas e Prazos do Dia (7 cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Tarefas &amp; Prazos do Dia</h2>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">2 urgentes</span>
+</div>
+<button class="text-primary hover:text-primary-container font-label-md text-label-md flex items-center gap-1 transition-colors" id="quickTaskTrigger">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+<span>Nova Tarefa</span>
+</button>
+</div>
+<!-- Task Checklist -->
+<div class="space-y-space-sm" id="taskListContainer">
+<!-- Task 1: In-Company TechCorp -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-all flex items-start justify-between gap-space-sm group">
+<div class="flex items-start gap-space-sm min-w-0">
+<input class="mt-1 h-4 w-4 rounded text-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate group-hover:text-primary transition-colors">
+                  Enviar proposta personalizada de Curso In-Company para TechCorp
+                </span>
+<div class="flex flex-wrap items-center gap-space-xs mt-1 text-outline font-caption text-caption">
+<span class="flex items-center gap-0.5 text-error font-medium">
+<span class="material-symbols-outlined text-[14px]">alarm</span> Vence às 14:00
+                  </span>
+<span>•</span>
+<span>Resp: Mariana Costa</span>
+<span>•</span>
+<span class="text-outline">Módulo Corporativo</span>
+</div>
+</div>
+</div>
+<span class="shrink-0 px-2 py-0.5 rounded bg-error-container text-on-error-container font-caption text-caption font-bold uppercase tracking-wider">Alta</span>
+</div>
+<!-- Task 2: Follow-up Rodrigo Silveira -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-all flex items-start justify-between gap-space-sm group">
+<div class="flex items-start gap-space-sm min-w-0">
+<input class="mt-1 h-4 w-4 rounded text-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-medium truncate group-hover:text-primary transition-colors">
+                  Follow-up de demonstração com Lead Rodrigo Silveira
+                </span>
+<div class="flex flex-wrap items-center gap-space-xs mt-1 text-outline font-caption text-caption">
+<span class="flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">schedule</span> Vence às 16:30
+                  </span>
+<span>•</span>
+<span>Resp: Gabriel Vasconcelos</span>
+</div>
+</div>
+</div>
+<span class="shrink-0 px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-caption text-caption font-bold uppercase tracking-wider">Média</span>
+</div>
+<!-- Task 3: Onboarding Full Stack (Completed) -->
+<div class="p-space-sm rounded-lg bg-surface-container-lowest/60 hover:bg-surface-container-low transition-all flex items-start justify-between gap-space-sm opacity-60">
+<div class="flex items-start gap-space-sm min-w-0">
+<input checked="" class="mt-1 h-4 w-4 rounded text-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface line-through truncate">
+                  Agendar onboarding de turma Full Stack com 12 novos alunos
+                </span>
+<div class="flex flex-wrap items-center gap-space-xs mt-1 text-outline font-caption text-caption">
+<span class="text-tertiary font-medium">Módulo Cursos</span>
+<span>•</span>
+<span>Finalizado às 10:45 por Lucas Rocha</span>
+</div>
+</div>
+</div>
+<span class="shrink-0 px-2 py-0.5 rounded bg-surface-container text-outline font-caption text-caption font-medium uppercase tracking-wider">Concluída</span>
+</div>
+</div>
+<!-- Inline Quick Add Input (Hidden/Collapsible) -->
+<div class="hidden mt-space-sm pt-space-xs" id="quickTaskForm">
+<div class="flex items-center gap-space-sm">
+<input class="flex-1 px-3 py-1.5 text-body-sm font-body-sm bg-surface-container-low rounded-lg text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest" id="quickTaskInput" placeholder="Descreva a tarefa rápida... (pressione Enter para salvar)" type="text"/>
+<button class="px-3 py-1.5 bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:bg-primary-container" id="saveQuickTask">Salvar</button>
+<button class="p-1 text-outline hover:text-on-surface rounded-lg" id="cancelQuickTask"><span class="material-symbols-outlined text-[18px]">close</span></button>
+</div>
+</div>
+</div>
+<!-- Quick Action Trigger Button Footer -->
+<button class="mt-space-md w-full py-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-outline hover:text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors" id="inlineTriggerBtn">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Adicionar nova tarefa rápida</span>
+</button>
+</div>
+<!-- Right: Feed de Atividades Comerciais Recentes (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Feed Comercial</h2>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<span class="font-caption text-caption text-outline">Ao vivo</span>
+</div>
+<!-- Activity Timeline -->
+<div class="relative pl-6 space-y-space-md before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-surface-container-high">
+<!-- Feed Item 1 -->
+<div class="relative group">
+<div class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-primary-fixed flex items-center justify-center ring-4 ring-surface-container-lowest">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-medium leading-snug">
+                Lead qualificado: <span class="font-semibold text-primary">Carlos Eduardo</span> (Fintech Soluções)
+              </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Transferido para estágio <span class="font-medium text-secondary">Proposta</span> por Rafael Lima
+              </p>
+<span class="font-caption text-caption text-outline mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span> há 14 min
+              </span>
+</div>
+</div>
+<!-- Feed Item 2 -->
+<div class="relative group">
+<div class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-secondary-fixed flex items-center justify-center ring-4 ring-surface-container-lowest">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-tertiary font-caption text-caption font-bold uppercase">Ganho</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Contrato Anual Escola de Dados</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Fechamento assinado no valor de <span class="font-bold text-on-surface">R$ 18.000/ano</span>
+</p>
+<span class="font-caption text-caption text-outline mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span> há 1h • Assinatura Eletrônica
+              </span>
+</div>
+</div>
+<!-- Feed Item 3 -->
+<div class="relative group">
+<div class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-surface-container flex items-center justify-center ring-4 ring-surface-container-lowest">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-medium leading-snug">
+                Ligação comercial registrada
+              </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Alinhamento com diretoria da <span class="font-semibold text-on-surface">Nexus Global</span> sobre 20 licenças.
+              </p>
+<span class="font-caption text-caption text-outline mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span> há 3h • Duração: 28 min
+              </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Feed Footer Action -->
+<div class="mt-space-md pt-space-xs text-center border-t border-outline-variant/20">
+<span class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors inline-flex items-center gap-1" aria-disabled="true" title="Indisponível no protótipo">
+<span>Ver histórico completo de atividades</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</span>
+</div>
+</div>
+</div>
+<!-- Operational Toast / Feedback Notification -->
+<div class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-xl shadow-xl flex items-center gap-3" id="exportNotification">
+<span class="material-symbols-outlined text-primary-fixed text-[20px]">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold">Download iniciado</span>
+<span class="font-caption text-caption text-inverse-on-surface/80">Tarefas exportadas em CSV.</span>
+</div>
+</div>
+<script>
+    (function initDashboardInteractions() {
+      // Export feedback
+      const exportBtn = document.getElementById('exportReportBtn');
+      const toast = document.getElementById('exportNotification');
+
+      if (exportBtn && toast) {
+        exportBtn.addEventListener('click', () => {
+          toast.classList.remove('translate-y-16', 'opacity-0', 'pointer-events-none');
+          setTimeout(() => {
+            toast.classList.add('translate-y-16', 'opacity-0', 'pointer-events-none');
+          }, 3500);
+        });
+      }
+
+      // Quick Task Inline Creator Toggle
+      const triggerBtn = document.getElementById('inlineTriggerBtn');
+      const headerTriggerBtn = document.getElementById('quickTaskTrigger');
+      const formBox = document.getElementById('quickTaskForm');
+      const cancelBtn = document.getElementById('cancelQuickTask');
+      const saveBtn = document.getElementById('saveQuickTask');
+      const input = document.getElementById('quickTaskInput');
+      const taskList = document.getElementById('taskListContainer');
+
+      function openTaskForm() {
+        formBox.classList.remove('hidden');
+        input.focus();
+      }
+
+      function closeTaskForm() {
+        formBox.classList.add('hidden');
+        input.value = '';
+      }
+
+      if (triggerBtn) triggerBtn.addEventListener('click', openTaskForm);
+      if (headerTriggerBtn) headerTriggerBtn.addEventListener('click', openTaskForm);
+      if (cancelBtn) cancelBtn.addEventListener('click', closeTaskForm);
+
+      function addTask() {
+        const text = input.value.trim();
+        if (!text) return;
+
+        const taskItem = document.createElement('div');
+        taskItem.className = 'p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-all flex items-start justify-between gap-space-sm group';
+        taskItem.innerHTML = `
+          <div class="flex items-start gap-space-sm min-w-0">
+            <input type="checkbox" class="mt-1 h-4 w-4 rounded text-primary focus:ring-0 cursor-pointer">
+            <div class="flex flex-col min-w-0">
+              <span class="font-label-md text-label-md text-on-surface font-semibold truncate group-hover:text-primary transition-colors">
+
+              </span>
+              <div class="flex flex-wrap items-center gap-space-xs mt-1 text-outline font-caption text-caption">
+                <span class="flex items-center gap-0.5 text-primary font-medium">
+                  <span class="material-symbols-outlined text-[14px]">schedule</span> Criada agora
+                </span>
+                <span>&bull;</span>
+                <span>Resp: Você</span>
+              </div>
+            </div>
+          </div>
+          <span class="shrink-0 px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-caption text-caption font-bold uppercase tracking-wider">Nova</span>
+        `;
+
+        taskItem.querySelector('span').textContent = text;
+        taskList.prepend(taskItem);
+        closeTaskForm();
+      }
+
+      if (saveBtn) saveBtn.addEventListener('click', addTask);
+      if (input) {
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') addTask();
+          if (e.key === 'Escape') closeTaskForm();
+        });
+      }
+    })();
+  </script>
+</div></main></div><script src="../interacoes.js"></script></body></html>

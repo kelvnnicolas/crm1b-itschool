@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><title>Contatos · NexusCRM · Demonstração</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-surface": "#0b1c30",
+            "on-tertiary-fixed": "#07006c",
+            "on-background": "#0b1c30",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#005049",
+            "on-surface-variant": "#434655",
+            "on-tertiary-container": "#f1eeff",
+            "tertiary-fixed": "#e1e0ff",
+            "tertiary-container": "#585be6",
+            "surface-container-high": "#dce9ff",
+            "primary-fixed-dim": "#b4c5ff",
+            "outline-variant": "#c3c6d7",
+            "on-tertiary-fixed-variant": "#2f2ebe",
+            "background": "#ebf1f7",
+            "primary": "#004ac6",
+            "secondary": "#006a61",
+            "surface-shadow-deep": "#9AAEC4",
+            "on-tertiary": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "surface-container-highest": "#d3e4fe",
+            "surface-emboss-light": "#FFFFFF",
+            "surface-dim": "#cbdbf5",
+            "surface-bright": "#f8f9ff",
+            "tertiary": "#3e3fcc",
+            "state-success": "#16A34A",
+            "secondary-container": "#86f2e4",
+            "inverse-primary": "#b4c5ff",
+            "primary-fixed": "#dbe1ff",
+            "state-danger": "#DC2626",
+            "on-secondary-fixed": "#00201d",
+            "well-inset-shadow": "#A3B3C8",
+            "tertiary-fixed-dim": "#c0c1ff",
+            "surface-variant": "#d3e4fe",
+            "surface": "#ebf1f7",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#00174b",
+            "canvas-base": "#EBF0F7",
+            "outline": "#737686",
+            "secondary-fixed-dim": "#6bd8cb",
+            "on-primary": "#ffffff",
+            "inverse-surface": "#213145",
+            "secondary-fixed": "#89f5e7",
+            "primary-container": "#2563eb",
+            "on-secondary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "state-warning": "#D97706",
+            "canvas-subtle": "#E2E8F0",
+            "on-secondary-container": "#006f66",
+            "surface-container": "#e5eeff",
+            "inverse-on-surface": "#eaf1ff",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-primary-container": "#eeefff",
+            "surface-shadow-dark": "#BCC7D5",
+            "on-error": "#ffffff",
+            "surface-tint": "#0053db",
+            "accent-metallic-edge": "#F8FAFC"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            gutter: "1.5rem",
+            "space-xs": "0.25rem",
+            "margin-mobile": "1rem",
+            "space-xl": "2.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "gutter-mobile": "0.75rem",
+            "space-lg": "1.5rem",
+            margin: "2rem"
+          },
+          fontFamily: {
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-xl-mobile": ["Inter"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-xl": ["Inter"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+
+    /* Tactile Skeuomorphic / Neumorphic Utility Shadows & Gradients */
+    .skeuo-raised {
+      background: linear-gradient(145deg, #f8faff 0%, #e6eef7 100%);
+      box-shadow: 4px 4px 10px #c5d2e0, -4px -4px 10px #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+    .skeuo-raised-sm {
+      background: linear-gradient(145deg, #ffffff 0%, #edf3f9 100%);
+      box-shadow: 2px 2px 6px #cbd8e6, -2px -2px 6px #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+    .skeuo-card {
+      background: linear-gradient(135deg, #f7faff 0%, #ebf1f8 100%);
+      box-shadow: 6px 6px 16px #c4d3e3, -6px -6px 16px #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+    .skeuo-inset {
+      background: #eef3f9;
+      box-shadow: inset 2px 2px 5px #c8d5e3, inset -2px -2px 5px #ffffff;
+      border: 1px solid rgba(200, 214, 230, 0.5);
+    }
+    .skeuo-inset-deep {
+      background: #e8eff6;
+      box-shadow: inset 3px 3px 6px #c2cfdc, inset -3px -3px 6px #ffffff;
+      border: 1px solid rgba(195, 208, 222, 0.6);
+    }
+    .skeuo-btn-primary {
+      background: linear-gradient(145deg, #2b6ef5 0%, #004ac6 100%);
+      box-shadow: 3px 4px 8px rgba(0, 74, 198, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      border-top: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .skeuo-btn-primary:active {
+      background: linear-gradient(145deg, #004ac6 0%, #1e5dd9 100%);
+      box-shadow: inset 2px 2px 5px rgba(0, 23, 75, 0.6), inset -1px -1px 3px rgba(255, 255, 255, 0.2);
+    }
+    .skeuo-pill {
+      background: linear-gradient(145deg, #f4f8fc 0%, #e2ecf5 100%);
+      box-shadow: 2px 2px 5px #c6d4e2, -2px -2px 5px #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+    .skeuo-badge-primary {
+      background: linear-gradient(145deg, #e3ecff 0%, #d4e3fc 100%);
+      box-shadow: inset 1px 1px 2px #b8cced, inset -1px -1px 2px #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+    .skeuo-selected-row {
+      background: linear-gradient(90deg, #e5eefc 0%, #ecf3ff 100%) !important;
+      box-shadow: inset 0 2px 4px rgba(37, 99, 235, 0.08), inset 0 -1px 2px rgba(255, 255, 255, 0.9);
+    }
+    .skeuo-checkbox {
+      appearance: none;
+      background: linear-gradient(145deg, #f0f5fa 0%, #e1ebf4 100%);
+      box-shadow: inset 1.5px 1.5px 3px #c4d1de, inset -1.5px -1.5px 3px #ffffff;
+      border: 1px solid rgba(195, 208, 222, 0.8);
+      position: relative;
+      cursor: pointer;
+    }
+    .skeuo-checkbox:checked {
+      background: linear-gradient(145deg, #2b6ef5 0%, #004ac6 100%);
+      box-shadow: 1px 2px 4px rgba(0, 74, 198, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      border-color: #004ac6;
+    }
+    .skeuo-checkbox:checked::after {
+      content: '✓';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased">
+<!-- SIDEBAR -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-[#eef3f9] border-r border-[#d4e1ed] z-50 flex flex-col justify-between overflow-y-auto" style="box-shadow: 4px 0 16px rgba(188, 201, 216, 0.35);">
+<div class="flex flex-col">
+<!-- Tenant header -->
+<div class="p-space-md border-b border-[#d8e3ef]">
+<div class="flex items-center justify-between p-2 rounded-xl skeuo-raised-sm hover:translate-y-[-1px] transition-all cursor-pointer group">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="h-8 w-8 rounded-lg skeuo-inset flex items-center justify-center p-1 shrink-0 overflow-hidden">
+<svg class="w-full h-full object-contain" fill="none" viewbox="0 0 160 40" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#2563EB" height="32" rx="8" width="32" x="2" y="4"></rect>
+<path d="M10 20L15 15L20 20L26 12" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<circle cx="26" cy="12" fill="white" r="2"></circle>
+<rect fill="white" fill-opacity="0.8" height="3" rx="1" width="5" x="10" y="24"></rect>
+<rect fill="white" fill-opacity="0.9" height="5" rx="1" width="5" x="17" y="22"></rect>
+<rect fill="white" height="8" rx="1" width="5" x="24" y="19"></rect>
+</svg>
+</div>
+<div class="flex flex-col min-w-0 text-left">
+<span class="font-label-md text-[13px] font-semibold text-on-surface truncate">TechSchool Hub</span>
+<span class="text-[10px] text-primary flex items-center gap-1 font-bold uppercase tracking-wider">Educação</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-on-surface text-[18px]">unfold_more</span>
+</div>
+</div>
+<!-- Core CRM Navigation -->
+<div class="px-space-md py-space-sm">
+<div class="px-space-xs py-space-xs text-outline text-[11px] uppercase tracking-wider font-bold">CORE CRM</div>
+<nav class="flex flex-col gap-1 mt-1" data-active-classes="skeuo-btn-primary text-on-primary font-semibold">
+<a class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-[#e4edf6] hover:text-on-surface transition-all font-medium text-[13px]" data-path="dashboard" href="../dashboard_skeuomorphic/code.html">
+<span class="material-symbols-outlined text-[18px]">dashboard</span><span>Dashboard</span>
+</a>
+<a aria-current="page" class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg skeuo-btn-primary text-on-primary font-semibold text-[13px]" data-path="contatos" href="../contatos_skeuomorphic/code.html">
+<span class="material-symbols-outlined text-[18px]">person</span><span>Contatos</span>
+</a>
+<a class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-[#e4edf6] hover:text-on-surface transition-all font-medium text-[13px]" data-path="leads" href="../pipeline_kanban_skeuomorphic/code.html">
+<span class="material-symbols-outlined text-[18px]">filter_alt</span><span>Leads</span>
+</a>
+<a class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-[#e4edf6] hover:text-on-surface transition-all font-medium text-[13px]" data-path="pipeline-kanban" href="../pipeline_kanban_skeuomorphic/code.html">
+<span class="material-symbols-outlined text-[18px]">view_kanban</span><span>Pipeline Kanban</span>
+</a>
+<a class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-[#e4edf6] hover:text-on-surface transition-all font-medium text-[13px]" data-path="tarefas" href="../dashboard_skeuomorphic/code.html#taskListContainer">
+<span class="material-symbols-outlined text-[18px]">check_circle</span><span>Tarefas</span>
+</a>
+<span class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-[#e4edf6] hover:text-on-surface transition-all font-medium text-[13px]" data-path="notas" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">description</span><span>Notas</span>
+</span>
+<span class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-[#e4edf6] hover:text-on-surface transition-all font-medium text-[13px]" data-path="relatorios" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">bar_chart</span><span>Relatórios</span>
+</span>
+</nav>
+</div>
+<!-- Módulo Ativo -->
+<div class="px-space-md py-space-sm border-t border-[#d8e3ef]">
+<div class="flex items-center justify-between px-space-xs py-space-xs">
+<span class="text-outline text-[11px] uppercase tracking-wider font-bold">MÓDULO ATIVO</span>
+<span class="px-2 py-0.5 rounded-full skeuo-inset text-secondary text-[10px] font-bold">EdTech</span>
+</div>
+<nav class="flex flex-col gap-1 mt-1">
+<span class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-[#e4edf6] hover:text-on-surface transition-all font-medium text-[13px]" data-path="cursos" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">school</span><span>Cursos</span>
+</span>
+<span class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-[#e4edf6] hover:text-on-surface transition-all font-medium text-[13px]" data-path="turmas" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">groups</span><span>Turmas</span>
+</span>
+<span class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-[#e4edf6] hover:text-on-surface transition-all font-medium text-[13px]" data-path="alunos" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">badge</span><span>Alunos</span>
+</span>
+<span class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-[#e4edf6] hover:text-on-surface transition-all font-medium text-[13px]" data-path="matriculas" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">how_to_reg</span><span>Matrículas</span>
+</span>
+<span class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-[#e4edf6] hover:text-on-surface transition-all font-medium text-[13px]" data-path="professores" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">co_present</span><span>Professores</span>
+</span>
+</nav>
+</div>
+<!-- Sistema -->
+<div class="px-space-md py-space-sm border-t border-[#d8e3ef]">
+<div class="px-space-xs py-space-xs text-outline text-[11px] uppercase tracking-wider font-bold">SISTEMA</div>
+<nav class="flex flex-col gap-1 mt-1">
+<span class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-[#e4edf6] hover:text-on-surface transition-all font-medium text-[13px]" data-path="configuracoes" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">settings</span><span>Configurações</span>
+</span>
+<span class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-[#e4edf6] hover:text-on-surface transition-all font-medium text-[13px]" data-path="usuarios-e-permissoes" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">manage_accounts</span><span>Usuários &amp; Permissões</span>
+</span>
+<span class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-[#e4edf6] hover:text-on-surface transition-all font-medium text-[13px]" data-path="integracoes" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">hub</span><span>Integrações</span>
+</span>
+</nav>
+</div>
+</div>
+<!-- Sidebar footer -->
+<div class="p-space-md border-t border-[#d8e3ef] flex flex-col gap-space-sm">
+<div class="skeuo-inset p-2.5 rounded-xl">
+<div class="flex justify-between items-center text-outline text-[11px] font-semibold mb-1.5">
+<span>Armazenamento</span><span>72%</span>
+</div>
+<div class="w-full bg-[#d0dde9] h-2 rounded-full overflow-hidden shadow-inner">
+<div class="skeuo-btn-primary h-full w-[72%] rounded-full"></div>
+</div>
+</div>
+<span class="flex items-center gap-space-sm px-2 py-1 rounded-lg text-outline hover:text-on-surface font-medium text-[13px] transition-colors" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">help_outline</span><span>Ajuda &amp; Docs</span>
+</span>
+<div class="pt-2 border-t border-[#d8e3ef] flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<img alt="Gabriel Vasconcelos" class="w-8 h-8 rounded-full object-cover shrink-0 ring-2 ring-white shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMmKm01RfDko3QQgB8souH7rkw9mnAPfvWOXvG7ES6WxImE2-t7jKqJW8UFk22J2uLbk8ahjgEPFHwPOQ1eyb44Ph0hB-5u5Tbe2ys7-jxOvnxIzKwvD7q-bXVcE0aSMTMh5HSpKHKZKG91_4uyjkhz1LMkrsxx1_9xjpJcQBsK6qyaWhnEVHjJEOiFvH7lbW6uSD1pIFD5e_U-xUyloOY9PK0oEnQ5R0A1ROmfs4P-U1aQ2otpYz-"/>
+<div class="flex flex-col min-w-0">
+<span class="text-[13px] text-on-surface truncate font-semibold">Gabriel Vasconcelos</span>
+<span class="text-[11px] text-outline truncate">Administrador</span>
+</div>
+</div>
+<button class="w-7 h-7 flex items-center justify-center rounded-lg skeuo-raised-sm text-outline hover:text-on-surface transition-all">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- MAIN WRAPPER -->
+<div class="pl-[260px]">
+<!-- TACTILE HEADER -->
+<header class="fixed top-0 left-[260px] right-0 h-14 bg-[#edf3f9]/90 backdrop-blur-md border-b border-[#d2dfec] z-40 px-space-lg flex items-center justify-between" style="box-shadow: 0 4px 12px rgba(188, 201, 216, 0.4);">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="flex items-center gap-1.5 font-medium text-[13px] text-outline">
+<span class="hover:text-on-surface cursor-pointer">Workspace</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-semibold truncate">CRM Geral</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full skeuo-inset text-on-surface-variant text-[11px] font-bold uppercase tracking-wider">Produção</span>
+</div>
+<!-- Quick Search Inset Bar -->
+<div class="flex-1 max-w-md mx-space-lg">
+<div class="relative flex items-center w-full">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[18px]">search</span>
+<input class="w-full pl-9 pr-12 py-1.5 text-body-sm font-body-sm skeuo-inset rounded-lg text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary transition-all" placeholder="Pesquisar contatos, leads, empresas... (⌘K)" type="text"/>
+<kbd class="absolute right-2 px-1.5 py-0.5 text-[10px] font-semibold text-outline skeuo-raised-sm rounded">⌘K</kbd>
+</div>
+</div>
+<!-- Header Actions -->
+<div class="flex items-center gap-space-sm">
+<button class="h-8 px-3 skeuo-btn-primary text-on-primary rounded-lg font-semibold text-[13px] flex items-center gap-1 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Novo</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<button class="relative w-8 h-8 rounded-lg skeuo-raised-sm flex items-center justify-center text-outline hover:text-on-surface transition-all">
+<span class="material-symbols-outlined text-[19px]">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error ring-1 ring-white"></span>
+</button>
+<div class="h-5 w-px bg-[#ccd9e7] mx-1"></div>
+<img alt="Gabriel Vasconcelos" class="w-8 h-8 rounded-full object-cover cursor-pointer ring-2 ring-white shadow-sm hover:scale-105 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMmKm01RfDko3QQgB8souH7rkw9mnAPfvWOXvG7ES6WxImE2-t7jKqJW8UFk22J2uLbk8ahjgEPFHwPOQ1eyb44Ph0hB-5u5Tbe2ys7-jxOvnxIzKwvD7q-bXVcE0aSMTMh5HSpKHKZKG91_4uyjkhz1LMkrsxx1_9xjpJcQBsK6qyaWhnEVHjJEOiFvH7lbW6uSD1pIFD5e_U-xUyloOY9PK0oEnQ5R0A1ROmfs4P-U1aQ2otpYz-"/>
+</div>
+</header>
+<!-- CONTENT BODY -->
+<main class="w-full pt-14 bg-[#ebf1f7] min-h-screen px-space-lg py-space-lg">
+<div class="flex flex-col gap-space-lg w-full">
+<!-- Top Title Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-sm">
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Contatos &amp; Clientes</h1>
+<span class="px-2.5 py-0.5 rounded-full skeuo-badge-primary text-primary font-bold text-[11px] shadow-sm">482 Registros</span>
+</div>
+<p class="font-body-md text-body-md text-outline mt-0.5">Base centralizada de relacionamentos comerciais, decisores e alunos cadastrados.</p>
+</div>
+<div class="flex items-center gap-space-sm flex-wrap">
+<button class="h-8 px-3.5 skeuo-raised-sm hover:translate-y-[-1px] active:translate-y-[1px] text-on-surface rounded-lg font-semibold text-[13px] flex items-center gap-1.5 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px] text-outline">upload_file</span>
+<span>Importar CSV</span>
+</button>
+<button class="h-8 px-3.5 skeuo-raised-sm hover:translate-y-[-1px] active:translate-y-[1px] text-on-surface rounded-lg font-semibold text-[13px] flex items-center gap-1.5 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px] text-outline">view_column</span>
+<span>Colunas</span>
+</button>
+<button class="h-8 px-4 skeuo-btn-primary hover:opacity-95 text-on-primary rounded-lg font-semibold text-[13px] flex items-center gap-1.5 transition-all active:scale-[0.98]" onclick="document.getElementById('contact-drawer').classList.remove('translate-x-full'); document.getElementById('drawer-backdrop').classList.remove('pointer-events-none','opacity-0');" type="button">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span>+ Novo Contato</span>
+</button>
+</div>
+</div>
+<!-- KPI Tactile Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-md">
+<!-- Card 1 -->
+<div class="skeuo-card p-space-md rounded-2xl flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-wider text-outline font-bold">Total em Pipeline</span>
+<span class="font-headline-md text-headline-md text-on-surface font-bold mt-0.5">R$ 153.400</span>
+<span class="text-[11px] text-primary flex items-center gap-0.5 mt-1 font-semibold">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>+18.4% vs mês anterior
+              </span>
+</div>
+<div class="w-11 h-11 rounded-xl skeuo-inset flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">payments</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="skeuo-card p-space-md rounded-2xl flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-wider text-outline font-bold">Clientes Ativos</span>
+<span class="font-headline-md text-headline-md text-on-surface font-bold mt-0.5">194</span>
+<span class="text-[11px] text-secondary flex items-center gap-0.5 mt-1 font-semibold">
+<span class="material-symbols-outlined text-[14px]">school</span>42 matrículas ativas
+              </span>
+</div>
+<div class="w-11 h-11 rounded-xl skeuo-inset flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">verified</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="skeuo-card p-space-md rounded-2xl flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-wider text-outline font-bold">Oportunidades Quentes</span>
+<span class="font-headline-md text-headline-md text-on-surface font-bold mt-0.5">28</span>
+<span class="text-[11px] text-outline mt-1 font-medium">Taxa conversão: 64%</span>
+</div>
+<div class="w-11 h-11 rounded-xl skeuo-inset flex items-center justify-center text-[#ff6a00]">
+<span class="material-symbols-outlined text-[22px]">local_fire_department</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="skeuo-card p-space-md rounded-2xl flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-wider text-outline font-bold">Interações Hoje</span>
+<span class="font-headline-md text-headline-md text-on-surface font-bold mt-0.5">37</span>
+<span class="text-[11px] text-tertiary flex items-center gap-0.5 mt-1 font-semibold">
+<span class="material-symbols-outlined text-[14px]">schedule</span>5 agendadas para tarde
+              </span>
+</div>
+<div class="w-11 h-11 rounded-xl skeuo-inset flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[22px]">forum</span>
+</div>
+</div>
+</div>
+<!-- Filter and Search Physical Control Panel -->
+<div class="skeuo-card p-space-md rounded-2xl flex flex-col gap-space-md">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full pl-9 pr-4 py-2 skeuo-inset rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary transition-all" placeholder="Buscar por nome, e-mail, empresa ou CPF/CNPJ..." type="text"/>
+</div>
+<div class="flex items-center gap-space-sm self-end lg:self-auto">
+<div class="flex items-center skeuo-inset p-1 rounded-xl">
+<button class="px-2.5 py-1 rounded-lg text-outline hover:text-on-surface transition-colors flex items-center gap-1 text-[11px] font-medium">
+<span class="material-symbols-outlined text-[14px]">density_small</span>
+<span>Compacto</span>
+</button>
+<button class="px-2.5 py-1 rounded-lg skeuo-raised-sm text-on-surface font-semibold flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[14px]">density_medium</span>
+<span>Padrão</span>
+</button>
+<button class="px-2.5 py-1 rounded-lg text-outline hover:text-on-surface transition-colors flex items-center gap-1 text-[11px] font-medium">
+<span class="material-symbols-outlined text-[14px]">density_large</span>
+<span>Confortável</span>
+</button>
+</div>
+<span class="text-[12px] text-outline pl-2 font-medium">Mostrando 1-6 de 482 contatos</span>
+</div>
+</div>
+<!-- Tactile Filters Ribbon -->
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="text-[11px] uppercase text-outline tracking-wider font-bold mr-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">tune</span> Filtros:
+            </span>
+<div class="flex items-center gap-1 px-3 py-1.5 skeuo-pill rounded-full text-label-sm text-on-surface hover:translate-y-[-1px] transition-all cursor-pointer">
+<span class="text-outline">Status:</span>
+<span class="font-semibold">Todos</span>
+<span class="material-symbols-outlined text-[14px] text-outline">arrow_drop_down</span>
+</div>
+<div class="flex items-center gap-1 px-3 py-1.5 skeuo-pill rounded-full text-label-sm text-on-surface hover:translate-y-[-1px] transition-all cursor-pointer">
+<span class="text-outline">Empresa:</span>
+<span class="font-semibold">Todas</span>
+<span class="material-symbols-outlined text-[14px] text-outline">arrow_drop_down</span>
+</div>
+<div class="flex items-center gap-1 px-3 py-1.5 skeuo-badge-primary rounded-full text-label-sm text-primary hover:brightness-95 transition-all cursor-pointer">
+<span class="text-on-primary-fixed-variant">Responsável:</span>
+<span class="font-semibold">Gabriel V. (2)</span>
+<span class="material-symbols-outlined text-[14px]">close</span>
+</div>
+<div class="flex items-center gap-1 px-3 py-1.5 skeuo-pill rounded-full text-label-sm text-on-surface hover:translate-y-[-1px] transition-all cursor-pointer">
+<span class="text-outline">Segmento:</span>
+<span class="font-semibold">Turma Tech &amp; Corp</span>
+<span class="material-symbols-outlined text-[14px] text-outline">arrow_drop_down</span>
+</div>
+<div class="flex items-center gap-1 px-3 py-1.5 skeuo-pill rounded-full text-label-sm text-on-surface hover:translate-y-[-1px] transition-all cursor-pointer">
+<span class="text-outline">Tags:</span>
+<span class="font-semibold">VIP, Decisor</span>
+<span class="material-symbols-outlined text-[14px] text-outline">arrow_drop_down</span>
+</div>
+<button class="text-[12px] font-semibold text-primary hover:underline ml-2">Limpar filtros</button>
+</div>
+<!-- Tactile Selection Inset Shelf -->
+<div class="flex items-center justify-between skeuo-inset px-space-md py-2.5 rounded-xl border border-[#c8d7e6]">
+<div class="flex items-center gap-space-sm">
+<input checked="" class="w-4 h-4 rounded skeuo-checkbox" type="checkbox"/>
+<span class="font-semibold text-[13px] text-primary">2 contatos selecionados</span>
+<span class="text-[12px] text-outline font-normal">(Dra. Beatriz Menezes, Lucas Schimidt)</span>
+</div>
+<div class="flex items-center gap-space-xs flex-wrap">
+<button class="h-7 px-2.5 skeuo-raised-sm text-on-surface hover:translate-y-[-1px] active:translate-y-[1px] text-[12px] font-medium rounded-lg flex items-center gap-1 transition-all">
+<span class="material-symbols-outlined text-[14px] text-primary">mail</span>
+<span>Enviar E-mail</span>
+</button>
+<button class="h-7 px-2.5 skeuo-raised-sm text-on-surface hover:translate-y-[-1px] active:translate-y-[1px] text-[12px] font-medium rounded-lg flex items-center gap-1 transition-all">
+<span class="material-symbols-outlined text-[14px] text-secondary">assignment_ind</span>
+<span>Alterar Responsável</span>
+</button>
+<button class="h-7 px-2.5 skeuo-raised-sm text-on-surface hover:translate-y-[-1px] active:translate-y-[1px] text-[12px] font-medium rounded-lg flex items-center gap-1 transition-all">
+<span class="material-symbols-outlined text-[14px] text-tertiary">label</span>
+<span>Atribuir Tag</span>
+</button>
+<button class="h-7 px-2.5 skeuo-raised-sm text-on-surface hover:translate-y-[-1px] active:translate-y-[1px] text-[12px] font-medium rounded-lg flex items-center gap-1 transition-all">
+<span class="material-symbols-outlined text-[14px] text-outline">download</span>
+<span>Exportar</span>
+</button>
+</div>
+</div>
+</div>
+<!-- TACTILE DATA TABLE -->
+<div class="skeuo-card rounded-2xl overflow-hidden flex flex-col border border-white/80">
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-md text-body-md border-collapse">
+<thead>
+<tr class="bg-[#e4edf6] border-b border-[#d0dde9] text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-space-md w-10">
+<input checked="" class="w-4 h-4 rounded skeuo-checkbox" type="checkbox"/>
+</th>
+<th class="py-3 px-space-md">Nome &amp; Cargo</th>
+<th class="py-3 px-space-md">Empresa / Organização</th>
+<th class="py-3 px-space-md">Status</th>
+<th class="py-3 px-space-md">Segmento / Domínio</th>
+<th class="py-3 px-space-md">Responsável</th>
+<th class="py-3 px-space-md">Última Atividade</th>
+<th class="py-3 px-space-md text-right">Valor em Pipeline</th>
+<th class="py-3 px-space-md w-12 text-center">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#dce7f2] text-on-surface">
+<!-- ROW 1 (Selected) -->
+<tr class="skeuo-selected-row hover:bg-[#dfeaf8] transition-colors cursor-pointer group">
+<td class="py-2.5 px-space-md">
+<input checked="" class="w-4 h-4 rounded skeuo-checkbox" type="checkbox"/>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full skeuo-raised-sm bg-gradient-to-br from-emerald-100 to-teal-200 text-teal-800 font-bold text-[12px] flex items-center justify-center shrink-0 shadow-sm border border-emerald-300/40">
+                        BM
+                      </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors truncate">Dra. Beatriz Menezes</span>
+<span class="text-[11px] text-outline truncate">Diretora de RH • beatriz@saudevida.com.br</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-1.5 font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-outline">apartment</span>
+<span class="font-semibold text-on-surface truncate">Hospital &amp; Saúde Vida</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] skeuo-raised-sm text-primary font-semibold border border-blue-200">
+<span class="w-2 h-2 rounded-full bg-primary shadow-sm"></span>
+                      Cliente Ativo
+                    </span>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-[12px] font-medium text-on-surface">Treinamento Corp</span>
+<span class="text-[11px] text-outline">Turma Custom B2B</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-1.5">
+<img alt="" class="w-5 h-5 rounded-full object-cover shrink-0 ring-1 ring-white shadow-xs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMmKm01RfDko3QQgB8souH7rkw9mnAPfvWOXvG7ES6WxImE2-t7jKqJW8UFk22J2uLbk8ahjgEPFHwPOQ1eyb44Ph0hB-5u5Tbe2ys7-jxOvnxIzKwvD7q-bXVcE0aSMTMh5HSpKHKZKG91_4uyjkhz1LMkrsxx1_9xjpJcQBsK6qyaWhnEVHjJEOiFvH7lbW6uSD1pIFD5e_U-xUyloOY9PK0oEnQ5R0A1ROmfs4P-U1aQ2otpYz-"/>
+<span class="text-[12px] text-on-surface truncate font-medium">Gabriel V.</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-[12px] font-medium text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">send</span> E-mail enviado
+                      </span>
+<span class="text-[11px] text-outline">há 2 horas</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md text-right font-label-md text-label-md font-bold text-on-surface">
+                    R$ 45.000
+                  </td>
+<td class="py-2.5 px-space-md text-center">
+<button class="w-7 h-7 inline-flex items-center justify-center text-outline hover:text-on-surface rounded-lg skeuo-raised-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- ROW 2 (Selected) -->
+<tr class="skeuo-selected-row hover:bg-[#dfeaf8] transition-colors cursor-pointer group">
+<td class="py-2.5 px-space-md">
+<input checked="" class="w-4 h-4 rounded skeuo-checkbox" type="checkbox"/>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full skeuo-raised-sm bg-gradient-to-br from-indigo-100 to-blue-200 text-indigo-800 font-bold text-[12px] flex items-center justify-center shrink-0 shadow-sm border border-indigo-300/40">
+                        LS
+                      </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors truncate">Lucas Schimidt</span>
+<span class="text-[11px] text-outline truncate">Tech Lead • lucas@nexusinovacao.io</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-1.5 font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-outline">domain</span>
+<span class="font-semibold text-on-surface truncate">Nexus Inovação</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] skeuo-raised-sm text-primary font-semibold border border-blue-200">
+<span class="w-2 h-2 rounded-full bg-primary-container shadow-sm"></span>
+                      Oportunidade Quente
+                    </span>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-[12px] font-medium text-on-surface">Curso Fullstack</span>
+<span class="text-[11px] text-outline">Formação Senior Dev</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-1.5">
+<img alt="" class="w-5 h-5 rounded-full object-cover shrink-0 ring-1 ring-white shadow-xs" data-alt="Mariana Costa" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgeB-_RY1Rg2WJDkpOFp2b3CzSmDdFJi_-lEEnBmN1fyua8vVvB4-EQXNEPwouN5MneQ7bhIY7u3qRtDl4-YY3zuqj9KXIxHl8XzS7iwXkg_5kGTwTahHifLXgihtRM-CdSsC0RQT__QzwvOF7rlO7Ocve8YbGNhPHpRIGfwRK2kgCofBBUWKkIT5fQ-hK2lBEHlHXdpgpi3wsf6LgN9cbImHNpMrwFmowrCSfSn3vUYXYPYAYFhFf"/>
+<span class="text-[12px] text-on-surface truncate font-medium">Mariana C.</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-[12px] font-medium text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">video_call</span> Reunião realizada
+                      </span>
+<span class="text-[11px] text-outline">ontem às 16:30</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md text-right font-label-md text-label-md font-bold text-on-surface">
+                    R$ 14.800
+                  </td>
+<td class="py-2.5 px-space-md text-center">
+<button class="w-7 h-7 inline-flex items-center justify-center text-outline hover:text-on-surface rounded-lg skeuo-raised-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- ROW 3 -->
+<tr class="hover:bg-[#eaf1f8] transition-colors cursor-pointer group">
+<td class="py-2.5 px-space-md">
+<input class="w-4 h-4 rounded skeuo-checkbox" type="checkbox"/>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full skeuo-raised-sm bg-gradient-to-br from-purple-100 to-indigo-200 text-purple-800 font-bold text-[12px] flex items-center justify-center shrink-0 shadow-sm border border-purple-300/40">
+                        JP
+                      </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors truncate">Juliana Paiva</span>
+<span class="text-[11px] text-outline truncate">Gerente de Operações • j.paiva@varejoglobal.com</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-1.5 font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-outline">storefront</span>
+<span class="font-semibold text-on-surface truncate">Varejo Global S.A.</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] skeuo-raised-sm text-secondary font-semibold border border-teal-200">
+<span class="w-2 h-2 rounded-full bg-secondary shadow-sm"></span>
+                      Lead Qualificado
+                    </span>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-[12px] font-medium text-on-surface">Mentoria Ágil</span>
+<span class="text-[11px] text-outline">Squad Execution</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-1.5">
+<img alt="" class="w-5 h-5 rounded-full object-cover shrink-0 ring-1 ring-white shadow-xs" data-alt="Rafael Lima" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrHZmf8O8ECUhkwvbgCG-ITqnr6QPrapX1M2gbOMb8bsKE_aIde3HkbULyOa-8nAWPxoqmRc0hTuOh4uwzPgECIRDE3BSPelo2vp2b5ddmV-wU6qeKLnqyoSRxEmnL7wWFxpJRMlbdT2LKlXam6ZTrjyVY_S8dWk_tXXqCCOrIiwXbiNOXxL1LDUD74qIErlggvAGnHjL3Llg5p_LSw04N-OJBWFho_tVJ6BmjDsRFo_3Q1vxdDduy"/>
+<span class="text-[12px] text-on-surface truncate font-medium">Rafael Lima</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-[12px] font-medium text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">phone_missed</span> Sem resposta
+                      </span>
+<span class="text-[11px] text-outline">há 1 dia</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md text-right font-label-md text-label-md font-bold text-on-surface">
+                    R$ 28.000
+                  </td>
+<td class="py-2.5 px-space-md text-center">
+<button class="w-7 h-7 inline-flex items-center justify-center text-outline hover:text-on-surface rounded-lg skeuo-raised-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- ROW 4 -->
+<tr class="hover:bg-[#eaf1f8] transition-colors cursor-pointer group">
+<td class="py-2.5 px-space-md">
+<input class="w-4 h-4 rounded skeuo-checkbox" type="checkbox"/>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full skeuo-raised-sm bg-gradient-to-br from-cyan-100 to-sky-200 text-sky-800 font-bold text-[12px] flex items-center justify-center shrink-0 shadow-sm border border-sky-300/40">
+                        MA
+                      </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors truncate">Marcos Aurelio</span>
+<span class="text-[11px] text-outline truncate">Aluno Matriculado • marcos.dev@gmail.com</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-1.5 font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-outline">person_outline</span>
+<span class="text-outline truncate">Particular / Individual</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] skeuo-raised-sm text-tertiary font-semibold border border-indigo-200">
+<span class="w-2 h-2 rounded-full bg-tertiary shadow-sm"></span>
+                      Matriculado
+                    </span>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-[12px] font-medium text-on-surface">Turma 2025.1</span>
+<span class="text-[11px] text-outline">Módulo Noturno</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-1.5">
+<span class="w-5 h-5 rounded-full skeuo-inset text-[10px] font-bold flex items-center justify-center text-primary">SEC</span>
+<span class="text-[12px] text-on-surface truncate font-medium">Secretaria</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-[12px] font-medium text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">vpn_key</span> Acesso emitido
+                      </span>
+<span class="text-[11px] text-outline">há 3 dias</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md text-right font-label-md text-label-md font-bold text-on-surface">
+                    R$ 3.600
+                  </td>
+<td class="py-2.5 px-space-md text-center">
+<button class="w-7 h-7 inline-flex items-center justify-center text-outline hover:text-on-surface rounded-lg skeuo-raised-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- ROW 5 -->
+<tr class="hover:bg-[#eaf1f8] transition-colors cursor-pointer group">
+<td class="py-2.5 px-space-md">
+<input class="w-4 h-4 rounded skeuo-checkbox" type="checkbox"/>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full skeuo-raised-sm bg-gradient-to-br from-amber-100 to-orange-200 text-orange-800 font-bold text-[12px] flex items-center justify-center shrink-0 shadow-sm border border-amber-300/40">
+                        CS
+                      </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors truncate">Carla Silveira</span>
+<span class="text-[11px] text-outline truncate">Head de Parcerias • carla@fintechaurora.com</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-1.5 font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-outline">account_balance</span>
+<span class="font-semibold text-on-surface truncate">Fintech Aurora</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] skeuo-raised-sm text-on-surface-variant font-semibold border border-slate-300">
+<span class="w-2 h-2 rounded-full bg-outline shadow-sm"></span>
+                      Em Negociação
+                    </span>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-[12px] font-medium text-on-surface">Parceria B2B</span>
+<span class="text-[11px] text-outline">Licenças Educacionais</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-1.5">
+<img alt="" class="w-5 h-5 rounded-full object-cover shrink-0 ring-1 ring-white shadow-xs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMmKm01RfDko3QQgB8souH7rkw9mnAPfvWOXvG7ES6WxImE2-t7jKqJW8UFk22J2uLbk8ahjgEPFHwPOQ1eyb44Ph0hB-5u5Tbe2ys7-jxOvnxIzKwvD7q-bXVcE0aSMTMh5HSpKHKZKG91_4uyjkhz1LMkrsxx1_9xjpJcQBsK6qyaWhnEVHjJEOiFvH7lbW6uSD1pIFD5e_U-xUyloOY9PK0oEnQ5R0A1ROmfs4P-U1aQ2otpYz-"/>
+<span class="text-[12px] text-on-surface truncate font-medium">Gabriel V.</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-[12px] font-medium text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">visibility</span> Proposta aberta
+                      </span>
+<span class="text-[11px] text-outline">há 4 horas</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md text-right font-label-md text-label-md font-bold text-on-surface">
+                    R$ 62.000
+                  </td>
+<td class="py-2.5 px-space-md text-center">
+<button class="w-7 h-7 inline-flex items-center justify-center text-outline hover:text-on-surface rounded-lg skeuo-raised-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- ROW 6 (Inactive) -->
+<tr class="hover:bg-[#eaf1f8] transition-colors cursor-pointer group opacity-75">
+<td class="py-2.5 px-space-md">
+<input class="w-4 h-4 rounded skeuo-checkbox" type="checkbox"/>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full skeuo-inset text-outline font-bold text-[12px] flex items-center justify-center shrink-0">
+                        RT
+                      </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors truncate">Rodrigo Tavares</span>
+<span class="text-[11px] text-outline truncate">Analista Sênior • rodrigo@logtech.com</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-1.5 font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-outline">local_shipping</span>
+<span class="font-semibold text-on-surface truncate">LogTech Brasil</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] skeuo-inset text-outline font-medium">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+                      Inativo
+                    </span>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-[12px] font-medium text-on-surface">Ex-aluno</span>
+<span class="text-[11px] text-outline">DevOps 2024</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-1.5">
+<img alt="" class="w-5 h-5 rounded-full object-cover shrink-0 grayscale opacity-80" data-alt="Rafael Lima" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9TKEeLKWiM3KyczuuW-gaJHt_1O5yAeHGnPtpglfMRTZxVTiL9ky2Z-EHmNBN5zuRmPC9Ur_7mKLT1VT4NMlG_oy8NHXRC9jaCEGoJps924ZPhvv_DzJf0E-HU8bTnC6qDV9FOESO03-YEE6Rs8GeNODCU8I9GcFTA6nBWPN5eY6smA9B-oY1ED4_AyGvbn7JCoiuNUZJGPg23CzKSW1uJESYIzkf66JHjJEw0flyIG33TvFLa6m2"/>
+<span class="text-[12px] text-on-surface truncate font-medium">Rafael Lima</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-[12px] font-medium text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">poll</span> Pesquisa NPS
+                      </span>
+<span class="text-[11px] text-outline">há 2 semanas</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md text-right font-label-md text-label-md font-bold text-outline">
+                    R$ 0
+                  </td>
+<td class="py-2.5 px-space-md text-center">
+<button class="w-7 h-7 inline-flex items-center justify-center text-outline hover:text-on-surface rounded-lg skeuo-raised-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Tactile Pagination Bar -->
+<div class="p-space-md bg-[#edf3f9] border-t border-[#d8e4f0] flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<span class="text-[12px] font-medium text-outline">Página 1 de 33</span>
+<div class="flex items-center gap-1.5">
+<span class="text-[12px] text-outline font-medium">Itens por página:</span>
+<select class="skeuo-inset text-on-surface text-[12px] font-semibold rounded-lg px-2.5 py-1 focus:outline-none cursor-pointer">
+<option>15</option>
+<option>30</option>
+<option>50</option>
+<option>100</option>
+</select>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="px-2.5 py-1 rounded-lg skeuo-raised-sm text-outline hover:text-on-surface text-[12px] font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">chevron_left</span> Anterior
+              </button>
+<button class="w-7 h-7 rounded-lg skeuo-btn-primary text-on-primary text-[12px] font-bold flex items-center justify-center">1</button>
+<button class="w-7 h-7 rounded-lg skeuo-raised-sm text-on-surface text-[12px] font-semibold flex items-center justify-center hover:translate-y-[-1px]">2</button>
+<button class="w-7 h-7 rounded-lg skeuo-raised-sm text-on-surface text-[12px] font-semibold flex items-center justify-center hover:translate-y-[-1px]">3</button>
+<span class="text-outline px-1 text-[12px]">…</span>
+<button class="w-7 h-7 rounded-lg skeuo-raised-sm text-on-surface text-[12px] font-semibold flex items-center justify-center hover:translate-y-[-1px]">33</button>
+<button class="px-2.5 py-1 rounded-lg skeuo-raised-sm text-outline hover:text-on-surface text-[12px] font-semibold flex items-center gap-0.5">
+                Próxima <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- BACKDROP -->
+<div class="fixed inset-0 bg-[#0b1c30]/40 backdrop-blur-xs z-50 transition-opacity duration-300 opacity-0 pointer-events-none" id="drawer-backdrop" onclick="document.getElementById('contact-drawer').classList.add('translate-x-full'); this.classList.add('pointer-events-none','opacity-0');"></div>
+<!-- TACTILE LATERAL DRAWER -->
+<aside class="fixed top-0 right-0 h-full w-[460px] max-w-full bg-[#ebf1f7] z-50 flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-in-out border-l border-white/80" id="contact-drawer" style="box-shadow: -10px 0 30px rgba(160, 180, 205, 0.45);">
+<div class="flex flex-col h-full overflow-y-auto">
+<!-- Drawer Header -->
+<div class="p-space-lg flex items-center justify-between sticky top-0 bg-[#ebf1f7]/95 backdrop-blur-md z-10 border-b border-[#d4e1ed] shadow-xs">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-wider text-primary font-bold">Criação Rápida</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">Adicionar Novo Contato</h2><p class="text-xs">Demonstração. Use dados fictícios. Somente nome, e-mail, empresa, status, curso e responsável ficam salvos nesta aba.</p>
+</div>
+<button class="w-8 h-8 rounded-xl skeuo-raised-sm text-outline hover:text-on-surface flex items-center justify-center transition-all" onclick="document.getElementById('contact-drawer').classList.add('translate-x-full'); document.getElementById('drawer-backdrop').classList.add('pointer-events-none','opacity-0');">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Drawer Form Body -->
+<div class="px-space-lg py-space-md flex flex-col gap-space-lg">
+<!-- Group 1: Básicas -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">person</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Informações Básicas</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="text-[11px] font-semibold text-outline">Nome Completo *</label>
+<input class="w-full px-3 py-2 skeuo-inset rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:ring-1 focus:ring-primary transition-all" placeholder="Ex: Fernanda Silva Souza" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<label class="text-[11px] font-semibold text-outline">E-mail Comercial *</label>
+<input class="w-full px-3 py-2 skeuo-inset rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:ring-1 focus:ring-primary transition-all" placeholder="nome@empresa.com" type="email"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="text-[11px] font-semibold text-outline">Telefone / WhatsApp</label>
+<input class="w-full px-3 py-2 skeuo-inset rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:ring-1 focus:ring-primary transition-all" placeholder="(11) 98765-4321" type="tel"/>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="text-[11px] font-semibold text-outline">CPF ou CNPJ</label>
+<input class="w-full px-3 py-2 skeuo-inset rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:ring-1 focus:ring-primary transition-all" placeholder="000.000.000-00" type="text"/>
+</div>
+</div>
+<!-- Group 2: Organização -->
+<div class="flex flex-col gap-space-sm pt-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary">corporate_fare</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Organização &amp; Cargo</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="text-[11px] font-semibold text-outline">Empresa / Instituição</label>
+<input class="w-full px-3 py-2 skeuo-inset rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:ring-1 focus:ring-secondary transition-all" placeholder="Buscar ou adicionar empresa..." type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<label class="text-[11px] font-semibold text-outline">Cargo / Ocupação</label>
+<input class="w-full px-3 py-2 skeuo-inset rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:ring-1 focus:ring-secondary transition-all" placeholder="Ex: Head de Pessoas" type="text"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="text-[11px] font-semibold text-outline">Responsável Interno</label>
+<select class="w-full px-3 py-2 skeuo-inset rounded-xl font-body-md text-body-md text-on-surface focus:outline-none cursor-pointer">
+<option>Gabriel Vasconcelos</option>
+<option>Mariana Costa</option>
+<option>Rafael Lima</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Group 3: Domínio & Tags -->
+<div class="flex flex-col gap-space-sm pt-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-tertiary">tune</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Domínio / Custom Fields</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<label class="text-[11px] font-semibold text-outline">Tipo de Contato</label>
+<select class="w-full px-3 py-2 skeuo-inset rounded-xl font-body-md text-body-md text-on-surface focus:outline-none cursor-pointer">
+<option>Lead Qualificado</option>
+<option>Aluno em Potencial</option>
+<option>Decisor B2B</option>
+<option>Parceiro Educacional</option>
+</select>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="text-[11px] font-semibold text-outline">Curso ou Programa de Interesse</label>
+<select class="w-full px-3 py-2 skeuo-inset rounded-xl font-body-md text-body-md text-on-surface focus:outline-none cursor-pointer">
+<option>Treinamento Corporativo</option>
+<option>Curso Fullstack</option>
+<option>Mentoria Ágil</option>
+<option>Turma Tech 2025.1</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="text-[11px] font-semibold text-outline">Tags Rápidas</label>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="px-2.5 py-0.5 rounded-full skeuo-badge-primary text-primary font-bold text-[11px] cursor-pointer hover:brightness-95">VIP</span>
+<span class="px-2.5 py-0.5 rounded-full skeuo-pill text-teal-800 font-bold text-[11px] cursor-pointer hover:brightness-95">Decisor</span>
+<span class="px-2.5 py-0.5 rounded-full skeuo-pill text-indigo-800 font-bold text-[11px] cursor-pointer hover:brightness-95">Aluno 2025</span>
+<button class="px-2.5 py-0.5 rounded-full skeuo-raised-sm text-outline hover:text-on-surface text-[11px] font-semibold flex items-center gap-0.5 transition-all">
+<span class="material-symbols-outlined text-[12px]">add</span> Tag
+                  </button>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="text-[11px] font-semibold text-outline">Nota / Contexto Inicial</label>
+<textarea class="w-full px-3 py-2 skeuo-inset rounded-xl font-body-md text-body-md text-on-surface focus:outline-none resize-none transition-all" placeholder="Informações relevantes sobre a abordagem comercial ou interesse de matrícula..." rows="3"></textarea>
+</div>
+</div>
+</div>
+<!-- Drawer Footer Action Bar -->
+<div class="p-space-lg bg-[#e8f0f7] border-t border-[#d4e1ed] sticky bottom-0 flex items-center justify-end gap-space-sm" style="box-shadow: 0 -4px 12px rgba(188, 201, 216, 0.25);">
+<button class="h-9 px-space-md rounded-xl skeuo-raised-sm font-semibold text-[13px] text-outline hover:text-on-surface transition-all active:translate-y-[1px]" onclick="document.getElementById('contact-drawer').classList.add('translate-x-full'); document.getElementById('drawer-backdrop').classList.add('pointer-events-none','opacity-0');">
+              Cancelar
+            </button>
+<button class="h-9 px-space-lg skeuo-btn-primary hover:opacity-95 text-on-primary rounded-xl font-semibold text-[13px] transition-all shadow-md active:scale-[0.98]" id="save-demo">
+              Salvar Contato
+            </button>
+</div>
+</div>
+</aside>
+</main>
+</div>
+<script src="../interacoes.js"></script></body></html>

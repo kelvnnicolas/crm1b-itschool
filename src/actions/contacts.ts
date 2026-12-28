@@ -1,108 +1,85 @@
 "use server";
 
-import { createClient } from "@/lib/supabase/server";
+import { requireSession } from "@/lib/supabase/server";
+import { text } from "@/lib/forms";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
-export async function getContacts(search?: string, page = 1, pageSize = 10) {
-  const supabase = await createClient();
-  const from = (page - 1) * pageSize;
-  const to = from + pageSize - 1;
-
-  let query = supabase
+export async function getContacts(search = "", page = 1) {
+  const { db } = await requireSession();
+  const start = (Math.max(1, page) - 1) * 10;
+  let query = db
     .from("contacts")
     .select("*", { count: "exact" })
     .order("created_at", { ascending: false })
-    .range(from, to);
-
-  if (search) {
+    .order("id")
+    .range(start, start + 9);
+  const term = search
+    .trim()
+    .slice(0, 100)
+    .replace(/["\\%_]/g, " ");
+  if (term)
     query = query.or(
-      `name.ilike.%${search}%,email.ilike.%${search}%,phone.ilike.%${search}%,company.ilike.%${search}%`
+      ["name", "email", "phone", "company"]
+        .map((field) => field + '.ilike."%' + term + '%"')
+        .join(","),
     );
-  }
-
   const { data, error, count } = await query;
-
-  if (error) throw new Error(error.message);
-
+  if (error) throw new Error("Não foi possível carregar os contatos.");
   return {
-    contacts: data ?? [],
+    contacts: data,
     totalCount: count ?? 0,
-    totalPages: Math.ceil((count ?? 0) / pageSize),
+    totalPages: Math.ceil((count ?? 0) / 10),
   };
 }
 
 export async function getContact(id: string) {
-  const supabase = await createClient();
-  const { data, error } = await supabase
+  const { db } = await requireSession();
+  const { data, error } = await db
     .from("contacts")
     .select("*")
     .eq("id", id)
-    .single();
-
-  if (error) throw new Error(error.message);
+    .maybeSingle();
+  if (error) throw new Error("Não foi possível carregar o contato.");
   return data;
 }
 
-export async function createContact(formData: FormData) {
-  const supabase = await createClient();
-
-  const name = formData.get("name") as string;
-  const email = formData.get("email") as string;
-  const phone = formData.get("phone") as string;
-  const company = formData.get("company") as string;
-
-  if (!name) {
-    return { error: "Nome é obrigatório" };
-  }
-
-  const { error } = await supabase.from("contacts").insert({
-    name,
-    email: email || null,
-    phone: phone || null,
-    company: company || null,
-  });
-
-  if (error) return { error: error.message };
-
-  revalidatePath("/contatos");
+async function save(id: string | null, form: FormData) {
+  const { db, profile } = await requireSession();
+  const fields = {
+    name: text(form, "name"),
+    email: text(form, "email") || null,
+    company: text(form, "company") || null,
+    phone: text(form, "phone") || null,
+  };
+  if (!fields.name) return { error: "Informe o nome." };
+  const table = db.from("contacts");
+  const result = await (
+    id
+      ? table.update(fields).eq("id", id)
+      : table.insert({ ...fields, organization_id: profile.organization_id })
+  )
+    .select("id")
+    .single();
+  if (result.error) return { error: "Não foi possível salvar o contato." };
+  revalidatePath("/", "layout");
   redirect("/contatos");
 }
-
-export async function updateContact(id: string, formData: FormData) {
-  const supabase = await createClient();
-
-  const name = formData.get("name") as string;
-  const email = formData.get("email") as string;
-  const phone = formData.get("phone") as string;
-  const company = formData.get("company") as string;
-
-  if (!name) {
-    return { error: "Nome é obrigatório" };
-  }
-
-  const { error } = await supabase
-    .from("contacts")
-    .update({
-      name,
-      email: email || null,
-      phone: phone || null,
-      company: company || null,
-    })
-    .eq("id", id);
-
-  if (error) return { error: error.message };
-
-  revalidatePath("/contatos");
-  redirect("/contatos");
+export async function createContact(form: FormData) {
+  return save(null, form);
 }
-
+export async function updateContact(id: string, form: FormData) {
+  return save(id, form);
+}
 export async function deleteContact(id: string) {
-  const supabase = await createClient();
-  const { error } = await supabase.from("contacts").delete().eq("id", id);
-
-  if (error) return { error: error.message };
-
-  revalidatePath("/contatos");
+  const { db } = await requireSession();
+  const { error } = await db
+    .from("contacts")
+    .delete()
+    .eq("id", id)
+    .select("id")
+    .single();
+  if (error) return { error: "Não foi possível excluir o contato." };
+  revalidatePath("/", "layout");
   return { success: true };
 }
