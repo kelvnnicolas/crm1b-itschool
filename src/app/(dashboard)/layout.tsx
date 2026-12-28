@@ -1,17 +1,19 @@
 import { Sidebar } from "@/components/layout/sidebar";
 import { Topbar } from "@/components/layout/topbar";
+import { requireSession } from "@/lib/supabase/server";
 
-export default function DashboardLayout({
+export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const { profile, user } = await requireSession();
   return (
-    <div className="flex h-screen min-h-0 bg-background">
+    <div className="flex h-dvh">
       <Sidebar />
       <div className="flex flex-1 flex-col min-w-0">
-        <Topbar />
-        <main className="flex-1 overflow-y-auto p-4 md:p-6">{children}</main>
+        <Topbar name={profile.full_name || user.email || "Minha conta"} />
+        <main className="flex-1 overflow-y-auto p-4 md:p-7">{children}</main>
       </div>
     </div>
   );

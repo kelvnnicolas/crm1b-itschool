@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><title>Pipeline de vendas · NexusCRM · Demonstração</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "canvas-base": "#EBF1F7",
+            "canvas-subtle": "#DFE7F0",
+            "surface-emboss-light": "#FFFFFF",
+            "surface-shadow-deep": "#A3B3C7",
+            "surface-shadow-dark": "#BAC8D8",
+            "on-surface": "#0b1c30",
+            "on-surface-variant": "#434655",
+            "primary": "#004ac6",
+            "primary-container": "#2563eb",
+            "on-primary": "#ffffff",
+            "secondary": "#006a61",
+            "secondary-container": "#86f2e4",
+            "tertiary": "#3e3fcc",
+            "outline": "#737686",
+            "outline-variant": "#c3c6d7",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#edf2f9",
+            "surface-container": "#e2eaf4",
+            "surface-container-high": "#d8e3f0",
+            "surface-container-highest": "#cbd8e8",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a"
+          },
+          fontFamily: {
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-xl": ["Inter"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #EBF1F7;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Skeuomorphic & Neumorphic Custom Precision Utility Classes */
+    .tactile-card {
+      background: linear-gradient(145deg, #ffffff 0%, #f4f7fb 100%);
+      box-shadow: 4px 4px 10px rgba(163, 179, 199, 0.45), -4px -4px 10px rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+    .tactile-card:hover {
+      box-shadow: 6px 6px 14px rgba(150, 168, 190, 0.5), -5px -5px 12px rgba(255, 255, 255, 0.95);
+      transform: translateY(-1px);
+    }
+
+    .tactile-column-tray {
+      background-color: #E5EDF6;
+      box-shadow: inset 2px 2px 5px rgba(163, 179, 199, 0.45), inset -2px -2px 5px rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(214, 226, 239, 0.7);
+    }
+
+    .tactile-well-inset {
+      background-color: #E2EAF3;
+      box-shadow: inset 2px 2px 5px rgba(163, 179, 199, 0.5), inset -2px -2px 4px rgba(255, 255, 255, 0.9);
+    }
+
+    .tactile-button-raised {
+      background: linear-gradient(145deg, #ffffff, #e9f0f8);
+      box-shadow: 3px 3px 7px rgba(163, 179, 199, 0.5), -3px -3px 7px rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+    .tactile-button-raised:active {
+      box-shadow: inset 2px 2px 4px rgba(163, 179, 199, 0.6), inset -2px -2px 4px rgba(255, 255, 255, 0.8);
+      transform: translateY(1px);
+    }
+
+    .tactile-btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #004ac6 100%);
+      box-shadow: 3px 4px 9px rgba(0, 74, 198, 0.35), -2px -2px 6px rgba(255, 255, 255, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .tactile-btn-primary:hover {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      box-shadow: 4px 6px 12px rgba(0, 74, 198, 0.45), -2px -2px 6px rgba(255, 255, 255, 0.7);
+    }
+    .tactile-btn-primary:active {
+      box-shadow: inset 2px 2px 5px rgba(0, 30, 90, 0.6);
+      transform: scale(0.99);
+    }
+
+    .tactile-pill-active {
+      background: linear-gradient(145deg, #ffffff, #ebf2fa);
+      box-shadow: 2px 2px 5px rgba(163, 179, 199, 0.4), -2px -2px 5px rgba(255, 255, 255, 0.85);
+    }
+
+    .tactile-emboss-panel {
+      background: linear-gradient(145deg, #f7fafe 0%, #ebf1f8 100%);
+      box-shadow: 4px 4px 10px rgba(163, 179, 199, 0.4), -4px -4px 10px rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+  </style>
+</head>
+<body class="bg-canvas-base font-body-md text-on-surface antialiased">
+<!-- Tactile Left Sidebar -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-canvas-base border-r border-[#D3DFED] z-50 flex flex-col justify-between overflow-y-auto" style="box-shadow: 4px 0 12px rgba(163, 179, 199, 0.2);">
+<div class="flex flex-col">
+<!-- Tenant Switcher Header -->
+<div class="p-space-md border-b border-[#D6E3F0]">
+<div class="flex items-center justify-between p-2 rounded-xl tactile-button-raised cursor-pointer group">
+<div class="flex items-center gap-space-sm min-w-0">
+<img alt="NexusCRM Logo" class="h-7 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/AEtjO1X5sFJnP-HMhf6CcdW4hjyUZHv8xxTu1QF30bJtzK5xejUmCDVx0abMQojOPSML9ijgsQlkz0xCSNLW87lRGyWypgh6FsQ-b62EuGYGRKgat2UEGRuXTORPPV_kPcbXiOBNfpziLEx47J6HmTeIn8F9zGTQcYpoxky3jmRBO5c_B5HQXTtNdhYVSlAyF-jMTmVrBK57CXBepIZwWSnLeCJocNTznnQoXtACdhmMHjjgAVRtPf6aJPabNw"/>
+<div class="flex flex-col min-w-0 text-left">
+<span class="font-label-md text-[13px] text-on-surface truncate font-semibold">TechSchool Hub</span>
+<span class="text-[10px] text-primary flex items-center gap-1 font-bold uppercase tracking-wider">Educação</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-on-surface text-[18px]">unfold_more</span>
+</div>
+</div>
+<!-- Core CRM Navigation -->
+<div class="px-space-md py-space-sm">
+<div class="px-2 py-1 text-outline text-[10px] uppercase tracking-wider font-bold">CORE CRM</div>
+<nav class="flex flex-col gap-1 mt-1">
+<a class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-[#E2EAF3] transition-all font-label-md text-[13px]" href="../dashboard_skeuomorphic/code.html">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-[#E2EAF3] transition-all font-label-md text-[13px]" href="../contatos_skeuomorphic/code.html">
+<span class="material-symbols-outlined text-[18px]">person</span>
+<span>Contatos</span>
+</a>
+<a class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-[#E2EAF3] transition-all font-label-md text-[13px]" href="../pipeline_kanban_skeuomorphic/code.html">
+<span class="material-symbols-outlined text-[18px]">filter_alt</span>
+<span>Leads</span>
+</a>
+<!-- Active Link: tactile pressed/sunken slot -->
+<a aria-current="page" class="flex items-center gap-space-sm px-3 py-2 rounded-lg font-semibold text-primary tactile-well-inset text-[13px] border border-[#CBD8E8]" href="../pipeline_kanban_skeuomorphic/code.html">
+<span class="material-symbols-outlined text-[18px] text-primary">view_kanban</span>
+<span class="font-bold">Pipeline Kanban</span>
+</a>
+<a class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-[#E2EAF3] transition-all font-label-md text-[13px]" href="../dashboard_skeuomorphic/code.html#taskListContainer">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Tarefas</span>
+</a>
+<span class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-[#E2EAF3] transition-all font-label-md text-[13px]" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">description</span>
+<span>Notas</span>
+</span>
+<span class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-[#E2EAF3] transition-all font-label-md text-[13px]" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">bar_chart</span>
+<span>Relatórios</span>
+</span>
+</nav>
+</div>
+<!-- Módulo Ativo Section -->
+<div class="px-space-md py-space-sm border-t border-[#D6E3F0]">
+<div class="flex items-center justify-between px-2 py-1">
+<span class="text-outline text-[10px] uppercase tracking-wider font-bold">MÓDULO ATIVO</span>
+<span class="px-1.5 py-0.5 rounded-md bg-[#DFE9F4] text-secondary text-[10px] font-bold shadow-xs">EdTech</span>
+</div>
+<nav class="flex flex-col gap-1 mt-1">
+<span class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-[#E2EAF3] transition-all font-label-md text-[13px]" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">school</span>
+<span>Cursos</span>
+</span>
+<span class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-[#E2EAF3] transition-all font-label-md text-[13px]" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">groups</span>
+<span>Turmas</span>
+</span>
+<span class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-[#E2EAF3] transition-all font-label-md text-[13px]" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+<span>Alunos</span>
+</span>
+<span class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-[#E2EAF3] transition-all font-label-md text-[13px]" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">how_to_reg</span>
+<span>Matrículas</span>
+</span>
+<span class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-[#E2EAF3] transition-all font-label-md text-[13px]" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">co_present</span>
+<span>Professores</span>
+</span>
+</nav>
+</div>
+<!-- Sistema Section -->
+<div class="px-space-md py-space-sm border-t border-[#D6E3F0]">
+<div class="px-2 py-1 text-outline text-[10px] uppercase tracking-wider font-bold">SISTEMA</div>
+<nav class="flex flex-col gap-1 mt-1">
+<span class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-[#E2EAF3] transition-all font-label-md text-[13px]" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+<span>Configurações</span>
+</span>
+<span class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-[#E2EAF3] transition-all font-label-md text-[13px]" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">manage_accounts</span>
+<span>Usuários &amp; Permissões</span>
+</span>
+<span class="flex items-center gap-space-sm px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-[#E2EAF3] transition-all font-label-md text-[13px]" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+<span>Integrações</span>
+</span>
+</nav>
+</div>
+</div>
+<!-- User Profile & Storage Footer -->
+<div class="p-space-md border-t border-[#D6E3F0] flex flex-col gap-space-sm">
+<div class="tactile-well-inset p-2.5 rounded-xl border border-[#CBD8E8]">
+<div class="flex justify-between items-center text-outline text-[11px] font-semibold mb-1.5">
+<span>Armazenamento</span>
+<span>72%</span>
+</div>
+<div class="w-full bg-[#CBD8E8] h-2 rounded-full overflow-hidden shadow-inner p-[1px]">
+<div class="tactile-btn-primary h-full w-[72%] rounded-full"></div>
+</div>
+</div>
+<span class="flex items-center gap-2 px-2 py-1 rounded-lg text-outline hover:text-on-surface font-label-md text-[13px] transition-colors" aria-disabled="true" title="Indisponível no protótipo">
+<span class="material-symbols-outlined text-[18px]">help_outline</span>
+<span>Ajuda &amp; Docs</span>
+</span>
+<div class="pt-2 border-t border-[#D6E3F0] flex items-center justify-between">
+<div class="flex items-center gap-2.5 min-w-0">
+<img alt="Gabriel Vasconcelos" class="w-9 h-9 rounded-full object-cover shrink-0 shadow-md border-2 border-white" src="https://lh3.googleusercontent.com/aida/AEtjO1Ut6UiAeL7il4pls8iyHzkqxVfFTVrg_6gP3tFgcVwhW3m7ODX22EKly8dzfoQX_i7SeO9tjtyiMuH_WyikL0j5K7_GpUWzqZ1EXbUwA1JP6TTc77yqEyjGOwo61TH82b0jub2lL9OA3wUoEg5ptPpLQ5Zuyl2fvWfvt11xy8Wh8iTSk6v2oPB0WKae5KwxHzmYs8zstuXdzCA61F7fvO5g0Iioe1C4fODPUO78rMhCw_yVkjFugmJCQW4"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-[13px] text-on-surface truncate font-bold">Gabriel Vasconcelos</span>
+<span class="text-[11px] text-outline truncate font-medium">Administrador</span>
+</div>
+</div>
+<button class="p-1 tactile-button-raised rounded-lg text-outline hover:text-on-surface transition-all">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Top Navigation Tactile Chrome -->
+<div class="pl-[260px]">
+<header class="fixed top-0 left-[260px] right-0 h-14 bg-canvas-base/95 backdrop-blur-md border-b border-[#D6E3F0] z-40 px-6 flex items-center justify-between" style="box-shadow: 0 4px 10px rgba(163, 179, 199, 0.25);">
+<div class="flex items-center gap-3 min-w-0">
+<div class="flex items-center gap-1.5 text-[13px] text-outline font-medium">
+<span class="hover:text-on-surface cursor-pointer">Workspace</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-bold truncate">CRM Geral</span>
+</div>
+<span class="px-2 py-0.5 rounded-md tactile-well-inset text-on-surface-variant text-[10px] font-bold uppercase tracking-wider border border-[#CBD8E8]">Produção</span>
+</div>
+<!-- Tactile Inset Search Bar -->
+<div class="flex-1 max-w-md mx-6">
+<div class="relative flex items-center w-full">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[18px]">search</span>
+<input class="w-full pl-9 pr-12 py-1.5 text-body-sm font-body-sm tactile-well-inset border border-[#CBD8E8] rounded-xl text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary transition-all" placeholder="Pesquisar contatos, leads, empresas... (⌘K)" type="text"/>
+<kbd class="absolute right-2.5 px-1.5 py-0.5 text-[10px] font-bold text-outline bg-white/80 rounded-md border border-[#CBD8E8] shadow-xs">⌘K</kbd>
+</div>
+</div>
+<!-- Quick Action Controls -->
+<div class="flex items-center gap-3">
+<button class="h-8 px-3.5 tactile-btn-primary text-white rounded-lg font-label-md text-[13px] font-semibold flex items-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Novo</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<button class="relative w-8 h-8 tactile-button-raised text-outline hover:text-on-surface rounded-lg flex items-center justify-center transition-all">
+<span class="material-symbols-outlined text-[19px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error ring-1 ring-white"></span>
+</button>
+<div class="h-5 w-px bg-[#CBD8E8] mx-0.5"></div>
+<img alt="Gabriel Vasconcelos" class="w-8 h-8 rounded-full object-cover shadow-sm border-2 border-white cursor-pointer hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida/AEtjO1Ut6UiAeL7il4pls8iyHzkqxVfFTVrg_6gP3tFgcVwhW3m7ODX22EKly8dzfoQX_i7SeO9tjtyiMuH_WyikL0j5K7_GpUWzqZ1EXbUwA1JP6TTc77yqEyjGOwo61TH82b0jub2lL9OA3wUoEg5ptPpLQ5Zuyl2fvWfvt11xy8Wh8iTSk6v2oPB0WKae5KwxHzmYs8zstuXdzCA61F7fvO5g0Iioe1C4fODPUO78rMhCw_yVkjFugmJCQW4"/>
+</div>
+</header>
+<!-- Main Kanban Surface -->
+<main class="w-full pt-14 bg-canvas-base min-h-screen px-6 py-6">
+<div class="flex flex-col w-full">
+<!-- Header Ribbon: Perspective & Primary Actions -->
+<div class="flex flex-col gap-4 mb-5">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-2.5 h-8 tactile-btn-primary rounded-full shrink-0 shadow-sm"></div>
+<div>
+<div class="flex items-center gap-2">
+<h1 class="font-headline-lg text-[26px] font-bold text-on-surface tracking-tight" style="text-shadow: 0 1px 1px rgba(255,255,255,0.8);">Pipeline de Vendas</h1>
+<span class="px-2.5 py-0.5 rounded-full tactile-button-raised text-secondary text-[11px] font-bold ml-1 border border-white">B2B EdTech</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-0.5">Gerencie oportunidades em tempo real através do funil comercial e impulsione matrículas corporativas.</p>
+</div>
+</div>
+<!-- Top Level Switcher & CTA Buttons -->
+<div class="flex items-center gap-2.5 shrink-0">
+<!-- Pipeline Selector Dropdown Button -->
+<div class="relative">
+<button class="h-9 px-3.5 tactile-button-raised text-on-surface rounded-xl font-label-md text-[13px] font-semibold flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[17px] text-primary">account_tree</span>
+<span>Pipeline B2B Principal (Padrão)</span>
+<span class="material-symbols-outlined text-[16px] text-outline">expand_more</span>
+</button>
+</div>
+<!-- View Switcher Segmented Control -->
+<div class="flex items-center tactile-well-inset p-1 rounded-xl border border-[#CBD8E8]">
+<button class="flex items-center gap-1.5 px-3 py-1 tactile-pill-active rounded-lg text-primary font-bold text-[12px] border border-white shadow-xs">
+<span class="material-symbols-outlined text-[16px]">view_kanban</span>
+<span>Kanban</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1 text-on-surface-variant hover:text-on-surface font-semibold text-[12px] transition-colors">
+<span class="material-symbols-outlined text-[16px]">table_rows</span>
+<span>Lista</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1 text-on-surface-variant hover:text-on-surface font-semibold text-[12px] transition-colors">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span>Previsão</span>
+</button>
+</div>
+<!-- Primary Add Opportunity CTA -->
+<button class="h-9 px-4 tactile-btn-primary text-white rounded-xl font-label-md text-[13px] font-bold flex items-center gap-1.5 transition-all" id="btn-add-deal">
+<span class="material-symbols-outlined text-[17px]">add_circle</span>
+<span>Nova Oportunidade</span>
+<kbd class="ml-1 px-1.5 py-0.5 bg-white/25 text-white rounded text-[10px] font-mono leading-none">N</kbd>
+</button>
+</div>
+</div>
+<!-- Telemetry KPI & Filter Ribbon Bar -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-3 items-stretch">
+<!-- Telemetry Metrics Card -->
+<div class="xl:col-span-4 tactile-emboss-panel p-3.5 rounded-2xl flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl tactile-well-inset border border-[#CBD8E8] flex items-center justify-center text-primary shrink-0 shadow-inner">
+<span class="material-symbols-outlined text-[22px]">monetization_on</span>
+</div>
+<div>
+<span class="text-[10px] uppercase text-outline font-bold tracking-wider block">Total em Aberto</span>
+<div class="flex items-baseline gap-1.5">
+<span class="text-[20px] font-extrabold text-on-surface">R$ 684.200</span>
+<span class="text-[11px] font-medium text-outline">(74 deals)</span>
+</div>
+</div>
+</div>
+<div class="h-9 w-px bg-[#CBD8E8]"></div>
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl tactile-well-inset border border-[#CBD8E8] flex items-center justify-center text-secondary shrink-0 shadow-inner">
+<span class="material-symbols-outlined text-[22px]">verified</span>
+</div>
+<div>
+<span class="text-[10px] uppercase text-outline font-bold tracking-wider block">Ganho este Mês</span>
+<div class="flex items-baseline gap-1.5">
+<span class="text-[20px] font-extrabold text-on-surface">R$ 142.000</span>
+<span class="text-[10px] px-1.5 py-0.5 rounded-full tactile-button-raised text-primary font-bold border border-white">+18.4%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Filter Bar with Tactile Inset & Embossed Chips -->
+<div class="xl:col-span-8 tactile-emboss-panel p-2.5 rounded-2xl flex flex-wrap items-center gap-2">
+<div class="relative flex-1 min-w-[200px]">
+<span class="material-symbols-outlined absolute left-3 top-2 text-outline text-[16px]">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 text-body-sm tactile-well-inset border border-[#CBD8E8] rounded-xl text-on-surface placeholder:text-outline focus:outline-none transition-all" placeholder="Filtrar por deal, contato ou empresa..." type="text"/>
+</div>
+<!-- Filter Pill: Responsável -->
+<button class="h-8 px-3 rounded-xl tactile-button-raised text-on-surface font-label-sm text-[12px] flex items-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-[15px] text-outline">person</span>
+<span>Responsável: <strong>Todos</strong></span>
+<span class="material-symbols-outlined text-[14px] text-outline">arrow_drop_down</span>
+</button>
+<!-- Filter Pill: Valor -->
+<button class="h-8 px-3 rounded-xl tactile-button-raised text-on-surface font-label-sm text-[12px] flex items-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-[15px] text-outline">payments</span>
+<span>Valor: <strong>&gt; R$ 5.000</strong></span>
+<span class="material-symbols-outlined text-[14px] text-outline">arrow_drop_down</span>
+</button>
+<!-- Tactile Segment: Origem -->
+<div class="flex items-center gap-1 tactile-well-inset p-1 rounded-xl border border-[#CBD8E8]">
+<span class="text-[10px] text-outline px-1.5 font-bold uppercase">Origem:</span>
+<span class="px-2.5 py-0.5 rounded-lg tactile-pill-active text-primary font-bold text-[11px] border border-white cursor-pointer">Inbound</span>
+<span class="px-2 py-0.5 rounded-lg text-on-surface-variant hover:text-on-surface font-medium text-[11px] cursor-pointer transition-colors">Indicação</span>
+<span class="px-2 py-0.5 rounded-lg text-on-surface-variant hover:text-on-surface font-medium text-[11px] cursor-pointer transition-colors">Outbound</span>
+</div>
+<button class="w-8 h-8 rounded-xl tactile-button-raised hover:bg-error-container hover:text-on-error-container text-outline flex items-center justify-center transition-all" title="Limpar Filtros">
+<span class="material-symbols-outlined text-[16px]">filter_alt_off</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Kanban Board Surface & Recessed Track Lanes -->
+<div class="relative w-full flex items-start gap-4 overflow-x-auto pb-8">
+<!-- STAGE 1: Novo Lead -->
+<div class="flex-1 min-w-[275px] max-w-[315px] flex flex-col tactile-column-tray rounded-2xl p-3 shrink-0">
+<!-- Stage Header Slot -->
+<div class="flex items-center justify-between pb-2 mb-2 border-b border-[#CBD8E8]/70">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary shadow-xs"></div>
+<span class="font-headline-sm text-[15px] font-bold text-on-surface">Novo Lead</span>
+<span class="px-1.5 py-0.2 rounded-full tactile-well-inset text-on-surface-variant text-[11px] font-bold border border-[#CBD8E8]">18</span>
+</div>
+<span class="text-[12px] font-bold text-outline">R$ 94.000</span>
+</div>
+<!-- Card Groove Container -->
+<div class="flex flex-col gap-3 overflow-y-auto max-h-[calc(100vh-250px)] pr-0.5 pt-1">
+<!-- Deal Card 1.1 -->
+<div class="group tactile-card p-3 rounded-xl transition-all cursor-pointer">
+<div class="flex items-start justify-between gap-1 mb-1.5">
+<span class="px-2 py-0.5 rounded-md tactile-well-inset text-primary text-[10px] font-bold uppercase tracking-wider border border-[#CBD8E8]">Inbound Google</span>
+<span class="px-2 py-0.5 rounded-md bg-error-container text-on-error-container text-[10px] font-extrabold flex items-center gap-0.5 shadow-xs border border-red-200">
+<span class="material-symbols-outlined text-[10px]">priority_high</span> Alta
+                  </span>
+</div>
+<h4 class="text-[14px] font-bold text-on-surface group-hover:text-primary transition-colors leading-snug line-clamp-2">Academia Tech - Expansão de Treinamentos</h4>
+<div class="flex items-center justify-between my-2">
+<span class="text-[15px] text-primary font-extrabold">R$ 24.000</span>
+<span class="text-[11px] text-outline flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[13px]">person</span> Luciana Prado
+                  </span>
+</div>
+<div class="tactile-well-inset p-2 rounded-lg flex items-center gap-1.5 text-on-surface-variant border border-[#CBD8E8]">
+<span class="material-symbols-outlined text-[14px] text-primary shrink-0">event_upcoming</span>
+<span class="text-[11px] font-medium line-clamp-1">Agendar call de diagnóstico amanhã</span>
+</div>
+</div>
+<!-- Deal Card 1.2 -->
+<div class="group tactile-card p-3 rounded-xl transition-all cursor-pointer">
+<div class="flex items-start justify-between gap-1 mb-1.5">
+<span class="px-2 py-0.5 rounded-md tactile-well-inset text-secondary text-[10px] font-bold uppercase tracking-wider border border-[#CBD8E8]">LinkedIn</span>
+<span class="px-2 py-0.5 rounded-md tactile-button-raised text-on-surface-variant text-[10px] font-semibold border border-white">Média</span>
+</div>
+<h4 class="text-[14px] font-bold text-on-surface group-hover:text-primary transition-colors leading-snug line-clamp-1">Inovação Digital Ltda</h4>
+<div class="flex items-center justify-between my-2">
+<span class="text-[15px] text-primary font-extrabold">R$ 12.000</span>
+<span class="text-[11px] text-outline flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[13px]">person</span> Marcos Vinicius
+                  </span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-[11px] text-outline font-medium">Há 2 horas</span>
+<div class="w-6 h-6 rounded-full tactile-btn-primary text-white text-[10px] flex items-center justify-center font-bold">MV</div>
+</div>
+</div>
+<!-- Quick Append Tactile Button -->
+<button class="w-full py-2 tactile-button-raised hover:bg-white text-outline hover:text-primary rounded-xl text-[12px] font-bold flex items-center justify-center gap-1 transition-all mt-1">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Adicionar Deal</span>
+</button>
+</div>
+</div>
+<!-- STAGE 2: Qualificação -->
+<div class="flex-1 min-w-[275px] max-w-[315px] flex flex-col tactile-column-tray rounded-2xl p-3 shrink-0">
+<div class="flex items-center justify-between pb-2 mb-2 border-b border-[#CBD8E8]/70">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary shadow-xs"></div>
+<span class="font-headline-sm text-[15px] font-bold text-on-surface">Qualificação</span>
+<span class="px-1.5 py-0.2 rounded-full tactile-well-inset text-on-surface-variant text-[11px] font-bold border border-[#CBD8E8]">14</span>
+</div>
+<span class="text-[12px] font-bold text-outline">R$ 148.000</span>
+</div>
+<div class="flex flex-col gap-3 overflow-y-auto max-h-[calc(100vh-250px)] pr-0.5 pt-1">
+<!-- Deal Card 2.1 -->
+<div class="group tactile-card p-3 rounded-xl transition-all cursor-pointer">
+<div class="flex items-center justify-between gap-1 mb-1.5">
+<span class="px-2 py-0.5 rounded-md tactile-button-raised text-on-surface-variant text-[10px] font-semibold border border-white">3 dias nesta etapa</span>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+</div>
+<h4 class="text-[14px] font-bold text-on-surface group-hover:text-primary transition-colors leading-snug line-clamp-2">Grupo Varejo Mais - Capacitação de Equipes</h4>
+<div class="flex items-center justify-between my-2">
+<span class="text-[15px] text-primary font-extrabold">R$ 48.000</span>
+<div class="flex items-center gap-1 text-[11px] text-outline font-medium">
+<span class="material-symbols-outlined text-[13px]">person_pin</span> Gabriel V.
+                  </div>
+</div>
+<div class="tactile-well-inset p-2 rounded-lg flex items-center gap-1.5 text-on-surface border border-[#CBD8E8]">
+<span class="material-symbols-outlined text-[14px] text-tertiary shrink-0">pending_actions</span>
+<span class="text-[11px] font-medium line-clamp-1">Aguardando validação do briefing</span>
+</div>
+<div class="flex items-center justify-between mt-2 pt-1 text-[11px] text-outline">
+<span class="font-medium">Contato: Amanda Sales</span>
+<span class="material-symbols-outlined text-[16px] text-primary cursor-pointer hover:scale-110 transition-transform">chat</span>
+</div>
+</div>
+<!-- Deal Card 2.2 -->
+<div class="group tactile-card p-3 rounded-xl transition-all cursor-pointer">
+<div class="flex items-center justify-between gap-1 mb-1.5">
+<span class="px-2 py-0.5 rounded-md tactile-well-inset text-on-surface-variant text-[10px] font-bold border border-[#CBD8E8]">Indicação Direta</span>
+</div>
+<h4 class="text-[14px] font-bold text-on-surface group-hover:text-primary transition-colors leading-snug line-clamp-1">Software House Alfa</h4>
+<div class="flex items-center justify-between my-2">
+<span class="text-[15px] text-primary font-extrabold">R$ 18.500</span>
+<span class="text-[11px] text-outline font-medium">Roberto Freitas</span>
+</div>
+<div class="flex items-center justify-between text-[11px] text-outline">
+<span class="font-medium">Probabilidade: 40%</span>
+<div class="w-14 tactile-well-inset h-2 rounded-full overflow-hidden p-[1px] border border-[#CBD8E8]">
+<div class="bg-secondary h-full w-[40%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- STAGE 3: Proposta Enviada -->
+<div class="flex-1 min-w-[275px] max-w-[315px] flex flex-col tactile-column-tray rounded-2xl p-3 shrink-0">
+<div class="flex items-center justify-between pb-2 mb-2 border-b border-[#CBD8E8]/70">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-tertiary shadow-xs"></div>
+<span class="font-headline-sm text-[15px] font-bold text-on-surface">Proposta Enviada</span>
+<span class="px-1.5 py-0.2 rounded-full tactile-well-inset text-on-surface-variant text-[11px] font-bold border border-[#CBD8E8]">9</span>
+</div>
+<span class="text-[12px] font-bold text-outline">R$ 196.000</span>
+</div>
+<div class="flex flex-col gap-3 overflow-y-auto max-h-[calc(100vh-250px)] pr-0.5 pt-1">
+<!-- Deal Card 3.1: Urgent Tag -->
+<div class="group tactile-card p-3 rounded-xl transition-all cursor-pointer">
+<!-- Warm Attention Flag with Bevel -->
+<div class="tactile-well-inset text-tertiary px-2.5 py-1 rounded-lg mb-2 flex items-center justify-between border border-[#CBD8E8]">
+<span class="text-[11px] font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span> Follow-up pendente
+                  </span>
+<span class="text-[10px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-red-100 text-error">Urgente</span>
+</div>
+<h4 class="text-[14px] font-bold text-on-surface group-hover:text-primary transition-colors leading-snug line-clamp-2">Banco Horizonte - 40 Licenças de Formação Dev</h4>
+<div class="flex items-center justify-between my-2">
+<span class="text-[16px] text-primary font-extrabold">R$ 78.000</span>
+<div class="flex items-center gap-1 text-[11px] text-outline font-medium">
+<span class="material-symbols-outlined text-[13px]">badge</span> Mariana C.
+                  </div>
+</div>
+<div class="flex items-center justify-between tactile-well-inset px-2 py-1.5 rounded-lg text-on-surface-variant mb-2.5 border border-[#CBD8E8]">
+<span class="text-[11px] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">visibility</span> Proposta vista 4x
+                  </span>
+<span class="text-[10px] text-outline font-semibold">Hoje 10h</span>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="flex-1 py-1.5 tactile-btn-primary text-white rounded-lg text-[12px] font-bold flex items-center justify-center gap-1 transition-all">
+<span class="material-symbols-outlined text-[13px]">send</span> Reenviar
+                  </button>
+<button class="p-1.5 text-outline hover:text-on-surface rounded-lg tactile-button-raised border border-white">
+<span class="material-symbols-outlined text-[16px]">call</span>
+</button>
+</div>
+</div>
+<!-- Deal Card 3.2 -->
+<div class="group tactile-card p-3 rounded-xl transition-all cursor-pointer">
+<div class="flex items-center justify-between gap-1 mb-1.5">
+<span class="px-2 py-0.5 rounded-md tactile-well-inset text-on-surface-variant text-[10px] font-semibold border border-[#CBD8E8]">Workshop Ágil</span>
+</div>
+<h4 class="text-[14px] font-bold text-on-surface group-hover:text-primary transition-colors leading-snug line-clamp-1">Logística Express - Workshop Ágil</h4>
+<div class="flex items-center justify-between my-2">
+<span class="text-[15px] text-primary font-extrabold">R$ 16.000</span>
+<span class="text-[11px] text-outline font-medium">Enviada ontem</span>
+</div>
+<div class="w-full tactile-well-inset h-2 rounded-full overflow-hidden p-[1px] border border-[#CBD8E8]">
+<div class="tactile-btn-primary h-full w-[65%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- STAGE 4: Negociação (ACTIVE FOCUSED TRAY) -->
+<div class="flex-1 min-w-[275px] max-w-[315px] flex flex-col tactile-column-tray rounded-2xl p-3 shrink-0 ring-2 ring-primary/30">
+<div class="flex items-center justify-between pb-2 mb-2 border-b border-[#CBD8E8]/70">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary-container shadow-sm"></div>
+<span class="font-headline-sm text-[15px] font-extrabold text-on-surface">Negociação</span>
+<span class="px-2 py-0.5 rounded-full tactile-btn-primary text-white text-[10px] font-extrabold">6</span>
+</div>
+<span class="text-[12px] font-extrabold text-primary">R$ 165.200</span>
+</div>
+<div class="flex flex-col gap-3 overflow-y-auto max-h-[calc(100vh-250px)] pr-0.5 pt-1">
+<!-- Deal Card 4.1 [ACTIVE SELECTION WITH TACTILE BEVEL & EMBOSS] -->
+<div class="relative tactile-card p-3.5 rounded-xl cursor-pointer transition-all border-2 border-primary/40 ring-4 ring-primary/10">
+<div class="absolute -left-1 top-3.5 bottom-3.5 w-1.5 tactile-btn-primary rounded-full"></div>
+<div class="flex items-center justify-between gap-1 mb-2">
+<span class="px-2 py-0.5 rounded-md tactile-well-inset text-primary text-[10px] font-extrabold flex items-center gap-1 border border-[#CBD8E8]">
+<span class="material-symbols-outlined text-[13px]">verified</span> Probabilidade: 85%
+                  </span>
+<span class="px-2 py-0.5 rounded-md tactile-button-raised text-on-surface-variant text-[10px] font-semibold border border-white">18 dias</span>
+</div>
+<h4 class="text-[14px] font-extrabold text-primary leading-snug line-clamp-2">Fintech Nexo - Contrato Corporativo Anual</h4>
+<div class="flex items-baseline justify-between my-2">
+<span class="text-[19px] text-on-surface font-black">R$ 92.000</span>
+<span class="text-[11px] text-outline font-semibold">Dr. Fernando Diniz</span>
+</div>
+<div class="tactile-well-inset p-2 rounded-xl flex flex-col gap-1 mb-2 border border-[#CBD8E8]">
+<div class="flex items-center gap-1 text-primary text-[11px] font-bold">
+<span class="material-symbols-outlined text-[14px]">event</span>
+<span>Hoje às 17:00</span>
+</div>
+<p class="text-[11px] text-on-surface leading-tight">Revisão final da minuta jurídica e compliance com o comitê executivo.</p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<div class="flex -space-x-1.5 overflow-hidden">
+<img alt="" class="inline-block h-6 w-6 rounded-full object-cover shadow-sm border border-white" data-alt="Corporate headshot of tech lead" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmnKZuVX-KBNJcLBdRmhSsZFJFicV_8JqSD8PJGshTHwT32BydanQ2Ryop5izYTcFaHl9DCDH4ktFmPMQXe9Lfh-YQir4THEPZyl2G3zn_OU00_lVk4_c9GRfsA9N4kQfkvGDwJ3KwtoeKY6qYe-uc0qambvdP7his5eFZuzFPB21lOMDvyqMPnNfqZ8UFS7kyK5hq8BtCojWb_zcy6I1YeucKR0I5GO1lAGwUMVy0kY09TReRoy5z"/>
+<img alt="" class="inline-block h-6 w-6 rounded-full object-cover shadow-sm border border-white" data-alt="Portrait of senior legal consultant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-Xv0BYvl3P2wTfUqfoEN4BMYFGXXw4nz35LN-Zro8GOS1sooKBb4CletpDJrOQfmW8PDaz_w1_E2-4y0W1TyXEZ2Sy41YAZjD_9Kq3FSSWn_cCd3z6YYG-kS_1w0cH0bjX9XvMIbFNKTFWyemnq5bfXEfQTDpBN6NbxUsqyFJMLN1U-eQorfW-N7LYhAYCLVO8zjKdNpmgA60Q_qZMJ4GShB0JWoIZmiv_0T7J5OS2mGEhrQHFMFI"/>
+</div>
+<span class="text-[11px] px-2.5 py-0.5 rounded-lg tactile-button-raised text-primary font-bold flex items-center gap-1 border border-white">
+                    Ver Detalhes <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</span>
+</div>
+</div>
+<!-- Deal Card 4.2 -->
+<div class="group tactile-card p-3 rounded-xl transition-all cursor-pointer">
+<div class="flex items-center justify-between gap-1 mb-1.5">
+<span class="px-2 py-0.5 rounded-md tactile-well-inset text-on-surface-variant text-[10px] font-bold border border-[#CBD8E8]">Parceria B2B</span>
+<span class="text-[11px] text-outline font-bold">60%</span>
+</div>
+<h4 class="text-[14px] font-bold text-on-surface group-hover:text-primary transition-colors leading-snug line-clamp-1">Rede Educacional Sul - White Label</h4>
+<div class="flex items-center justify-between my-2">
+<span class="text-[15px] text-primary font-extrabold">R$ 73.200</span>
+<span class="text-[11px] text-outline font-medium">Camila Rocha</span>
+</div>
+<div class="tactile-well-inset p-2 rounded-lg flex items-center gap-1 text-on-surface-variant border border-[#CBD8E8]">
+<span class="material-symbols-outlined text-[13px] text-outline">schedule</span>
+<span class="text-[11px] font-medium">Retorno agendado para Sexta</span>
+</div>
+</div>
+</div>
+</div>
+<!-- STAGE 5: Ganho -->
+<div class="flex-1 min-w-[275px] max-w-[315px] flex flex-col tactile-column-tray rounded-2xl p-3 shrink-0">
+<div class="flex items-center justify-between pb-2 mb-2 border-b border-[#CBD8E8]/70">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary-container shadow-xs"></div>
+<span class="font-headline-sm text-[15px] font-bold text-on-surface">Ganho (Fechado)</span>
+<span class="px-1.5 py-0.2 rounded-full tactile-well-inset text-secondary text-[11px] font-bold border border-[#CBD8E8]">12</span>
+</div>
+<span class="text-[12px] font-extrabold text-secondary">R$ 142.000</span>
+</div>
+<div class="flex flex-col gap-3 overflow-y-auto max-h-[calc(100vh-250px)] pr-0.5 pt-1">
+<!-- Deal Card 5.1: Success Stamp -->
+<div class="group tactile-card p-3 rounded-xl transition-all cursor-pointer">
+<div class="tactile-well-inset text-secondary px-2.5 py-1 rounded-lg mb-2 flex items-center justify-between border border-[#CBD8E8]">
+<span class="text-[11px] font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">celebration</span> Fechado com Sucesso!
+                  </span>
+<span class="text-[10px] font-bold text-outline">Ontem</span>
+</div>
+<h4 class="text-[14px] font-bold text-on-surface group-hover:text-secondary transition-colors leading-snug line-clamp-2">Consultoria Prime - Programa Executivo</h4>
+<div class="flex items-center justify-between my-2">
+<span class="text-[16px] text-secondary font-black">R$ 38.000</span>
+<div class="flex items-center gap-1 text-[11px] text-on-surface font-semibold">
+<span class="material-symbols-outlined text-[13px] text-secondary">check_circle</span> Rafael Lima
+                  </div>
+</div>
+<div class="flex items-center justify-between pt-1 text-[11px] text-outline">
+<span class="font-medium">Contrato #8492 assinado</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">receipt_long</span>
+</div>
+</div>
+<!-- Deal Card 5.2 -->
+<div class="group tactile-card p-3 rounded-xl transition-all cursor-pointer opacity-90 hover:opacity-100">
+<div class="flex items-center justify-between gap-1 mb-1.5">
+<span class="px-2 py-0.5 rounded-md tactile-well-inset text-on-surface-variant text-[10px] font-semibold border border-[#CBD8E8]">Onboarding Iniciado</span>
+<span class="text-[10px] text-outline">3 dias atrás</span>
+</div>
+<h4 class="text-[14px] font-bold text-on-surface leading-snug line-clamp-1">Inovare Health - Treinamento</h4>
+<div class="flex items-center justify-between my-2">
+<span class="text-[15px] text-on-surface font-extrabold">R$ 54.000</span>
+<span class="text-[11px] text-outline font-medium">Mariana C.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Tactile Contextual Inspector Drawer -->
+<div class="w-[390px] shrink-0 tactile-emboss-panel rounded-2xl flex flex-col p-5 transition-all duration-300" id="deal-drawer">
+<!-- Top Drawer Bar -->
+<div class="flex items-center justify-between pb-3 mb-3 border-b border-[#D6E3F0]">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-md tactile-pill-active text-primary text-[10px] font-extrabold uppercase tracking-wider border border-white">Etapa: Negociação</span>
+<span class="text-[11px] text-outline font-mono font-medium">ID #OPP-9402</span>
+</div>
+<button class="w-8 h-8 rounded-xl tactile-button-raised text-outline hover:text-on-surface flex items-center justify-center transition-all" onclick="toggleDrawer(false)">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Header Title -->
+<div class="flex flex-col gap-1 mb-4">
+<h3 class="text-[18px] font-extrabold text-on-surface leading-snug">Fintech Nexo - Contrato Corporativo Anual</h3>
+<div class="flex items-baseline justify-between mt-1">
+<div class="flex items-baseline gap-1">
+<span class="text-[26px] font-black text-primary">R$ 92.000</span>
+<span class="text-[12px] text-outline font-semibold">/ano</span>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-lg tactile-well-inset text-primary text-[12px] font-bold border border-[#CBD8E8]">
+<span class="material-symbols-outlined text-[14px]">insights</span> Probabilidade 85%
+                </div>
+</div>
+</div>
+<!-- Quick Action Buttons -->
+<div class="grid grid-cols-2 gap-2.5 mb-4">
+<button class="h-10 px-3 tactile-btn-primary text-white rounded-xl font-label-md text-[13px] font-bold flex items-center justify-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-[18px]">call</span>
+<span>Iniciar Chamada</span>
+</button>
+<button class="h-10 px-3 tactile-button-raised text-on-surface rounded-xl font-label-md text-[13px] font-bold flex items-center justify-center gap-1.5 transition-all border border-white">
+<span class="material-symbols-outlined text-[18px] text-primary">calendar_today</span>
+<span>Registrar Reunião</span>
+</button>
+</div>
+<!-- Interlocutor / Contact Info Box -->
+<div class="tactile-well-inset p-3.5 rounded-xl mb-4 border border-[#CBD8E8]">
+<span class="text-[10px] text-outline uppercase font-bold tracking-wider block mb-2">Interlocutor Principal</span>
+<div class="flex items-center gap-3">
+<img alt="" class="w-11 h-11 rounded-full object-cover shrink-0 shadow-md border-2 border-white" data-alt="Corporate headshot of executive Dr. Fernando Diniz" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQGvbEAnoynlL6_mqgjtyRwFHp-i4sLG--4vHIu2g3DH2aiZFwKpJLT1OxxWD_KvRa9N9r_mJPhMkZN4HuyoOr62lxXIrtsT_AgIXe_7XsZkc4bQN4a-0ulKkeaOrZnTMfEiE14-dbBdhjuFzeaSa0TVHk8OIXQX3ntlPqv31j6N5YUe_UBqkaWPhSQcS6KpJK79GcTPTfbJIk5yamKgRCT175M4paEP2XcTVRPMXChfIHLT_Sh3IP"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="text-[13px] text-on-surface font-extrabold truncate">Dr. Fernando Diniz</span>
+<span class="text-[11px] text-on-surface-variant truncate font-medium">Diretor de Gente, Cultura &amp; Formação</span>
+</div>
+</div>
+<div class="mt-3 pt-2 border-t border-[#D6E3F0] flex flex-col gap-1.5 text-[12px] text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px] text-outline">mail</span>
+<a class="hover:text-primary transition-colors truncate font-medium" href="mailto:f.diniz@nexo-tech.com.br">f.diniz@nexo-tech.com.br</a>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px] text-outline">phone_iphone</span>
+<span class="font-medium">+55 (11) 98721-4309</span>
+</div>
+</div>
+</div>
+<!-- Custom Modular Attributes Bento -->
+<div class="grid grid-cols-2 gap-2.5 mb-4">
+<div class="tactile-well-inset p-3 rounded-xl border border-[#CBD8E8]">
+<span class="text-[10px] text-outline uppercase font-bold block mb-0.5">Módulo EdTech</span>
+<span class="text-[13px] text-on-surface font-extrabold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">school</span> 3 Turmas In-Co
+                </span>
+<span class="text-[11px] text-on-surface-variant font-medium">Engenharia Full Stack</span>
+</div>
+<div class="tactile-well-inset p-3 rounded-xl border border-[#CBD8E8]">
+<span class="text-[10px] text-outline uppercase font-bold block mb-0.5">Ciclo Comercial</span>
+<span class="text-[13px] text-on-surface font-extrabold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">timer</span> 18 Dias
+                </span>
+<span class="text-[11px] text-on-surface-variant font-medium">Média: 24 dias</span>
+</div>
+</div>
+<!-- Mini Audit Activity Feed -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="text-[13px] text-on-surface font-bold">Últimas Interações</span>
+<span class="text-[11px] text-primary hover:underline font-bold" aria-disabled="true" title="Indisponível no protótipo">Ver Histórico (14)</span>
+</div>
+<div class="relative pl-4 space-y-3.5 before:absolute before:left-1.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#CBD8E8]">
+<!-- Timeline 1 -->
+<div class="relative flex flex-col gap-0.5">
+<div class="absolute -left-4 top-1 w-2.5 h-2.5 rounded-full bg-primary shadow-xs ring-2 ring-white"></div>
+<div class="flex items-center justify-between">
+<span class="text-[12px] text-on-surface font-bold">Minuta Jurídica Enviada</span>
+<span class="text-[10px] text-outline font-semibold">Hoje 11:20</span>
+</div>
+<p class="text-[11px] text-on-surface-variant leading-snug">Minuta com cláusulas de SLA de 99.8% e 40 vouchers de formação inclusos.</p>
+</div>
+<!-- Timeline 2 -->
+<div class="relative flex flex-col gap-0.5">
+<div class="absolute -left-4 top-1 w-2.5 h-2.5 rounded-full bg-secondary shadow-xs ring-2 ring-white"></div>
+<div class="flex items-center justify-between">
+<span class="text-[12px] text-on-surface font-bold">Reunião Alinhamento Executivo</span>
+<span class="text-[10px] text-outline font-semibold">Ontem 15:30</span>
+</div>
+<p class="text-[11px] text-on-surface-variant leading-snug">Dr. Fernando e CTO aprovaram a matriz curricular proposta.</p>
+</div>
+<!-- Timeline 3 -->
+<div class="relative flex flex-col gap-0.5">
+<div class="absolute -left-4 top-1 w-2.5 h-2.5 rounded-full bg-[#CBD8E8] shadow-xs ring-2 ring-white"></div>
+<div class="flex items-center justify-between">
+<span class="text-[12px] text-on-surface font-bold">Briefing de Necessidades</span>
+<span class="text-[10px] text-outline font-semibold">08 Out</span>
+</div>
+<p class="text-[11px] text-on-surface-variant leading-snug">Mapeamento concluído com foco em TypeScript e Arquitetura Cloud.</p>
+</div>
+</div>
+</div>
+<!-- Quick Note Inset Input -->
+<div class="mt-4 pt-2 border-t border-[#D6E3F0]">
+<div class="relative flex items-center">
+<input class="w-full pl-3 pr-9 py-2 text-body-sm tactile-well-inset border border-[#CBD8E8] rounded-xl text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary transition-all" placeholder="Adicionar nota rápida... (Enter)" type="text"/>
+<button class="absolute right-2 text-outline hover:text-primary p-1">
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+    function toggleDrawer(show) {
+      const drawer = document.getElementById('deal-drawer');
+      if (!drawer) return;
+      if (show) {
+        drawer.classList.remove('hidden');
+        drawer.style.display = 'flex';
+      } else {
+        drawer.style.display = 'none';
+      }
+    }
+
+    // Keyboard shortcut listener ('N' for new deal)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'n' || e.key === 'N') {
+        if (document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          const btn = document.getElementById('btn-add-deal');
+          if (btn) {
+            btn.classList.add('ring-4', 'ring-primary/40');
+            setTimeout(() => btn.classList.remove('ring-4', 'ring-primary/40'), 300);
+          }
+        }
+      }
+    });
+  </script>
+<script src="../interacoes.js"></script></body></html>

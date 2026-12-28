@@ -30,7 +30,9 @@ export default async function EditTaskPage({ params }: EditTaskPageProps) {
     <div className="max-w-2xl mx-auto space-y-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Editar Tarefa</h1>
-        <p className="text-muted-foreground">Atualize as informações da tarefa</p>
+        <p className="text-muted-foreground">
+          Atualize as informações da tarefa
+        </p>
       </div>
 
       <Card>
@@ -48,7 +50,7 @@ export default async function EditTaskPage({ params }: EditTaskPageProps) {
               entity_type: task.entity_type || "",
               entity_id: task.entity_id || "",
             }}
-            action={(formData) => updateTask(id, formData)}
+            action={updateTask.bind(null, id)}
             profiles={profiles}
             contacts={contactsForSelect}
             leads={leadsForSelect}

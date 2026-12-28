@@ -1,0 +1,30 @@
+name: CRM
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - name: Install local integration test tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-16 libpq-dev
+          curl -fsSL https://github.com/PostgREST/postgrest/releases/download/v13.0.7/postgrest-v13.0.7-linux-static-x86-64.tar.xz -o "$RUNNER_TEMP/api.tar.xz"
+          cd "$RUNNER_TEMP"
+          echo '4153f81ccc40e7b735edc89cd84b49da25ba27eb37d57c7f6a82c9005a0b762b  api.tar.xz' | sha256sum -c -
+          tar -xf api.tar.xz postgrest
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - run: npx playwright install --with-deps chromium
+      - name: Build and verify database, API and browser flows
+        run: npm run test:e2e

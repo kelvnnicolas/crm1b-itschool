@@ -1,34 +1,14 @@
-import { createClient } from "@/lib/supabase/server";
-import { NextRequest, NextResponse } from "next/server";
+import { createNote } from "@/actions/notes";
+import { session } from "@/lib/supabase/server";
 
-export async function POST(request: NextRequest) {
-  const supabase = await createClient();
-  const formData = await request.formData();
-
-  const content = formData.get("content") as string;
-  const entityType = formData.get("entity_type") as string;
-  const entityId = formData.get("entity_id") as string;
-
-  if (!content || !entityType || !entityId) {
-    return NextResponse.json(
-      { error: "Conteúdo, tipo de entidade e ID são obrigatórios" },
-      { status: 400 }
-    );
-  }
-
-  const { data, error } = await supabase
-    .from("notes")
-    .insert({
-      content,
-      entity_type: entityType,
-      entity_id: entityId,
-    })
-    .select()
-    .single();
-
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
-  }
-
-  return NextResponse.json(data);
+export async function POST(request: Request) {
+  if (!(await session()))
+    return Response.json({ error: "Perfil necessário." }, { status: 403 });
+  const form = await request.formData().catch(() => null);
+  if (!form)
+    return Response.json({ error: "Formulário inválido." }, { status: 400 });
+  const result = await createNote(form);
+  return result.error
+    ? Response.json({ error: result.error }, { status: result.status })
+    : Response.json(result.data, { status: 201 });
 }

@@ -1,89 +1,76 @@
+import Link from "next/link";
 import { getDashboardStats } from "@/actions/dashboard";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Users, Target, CheckSquare, TrendingUp } from "lucide-react";
-
-const statCards = [
-  {
-    title: "Contatos",
-    icon: Users,
-    href: "/contatos",
-  },
-  {
-    title: "Leads",
-    icon: Target,
-    href: "/pipeline",
-  },
-  {
-    title: "Tarefas",
-    icon: CheckSquare,
-    href: "/tarefas",
-  },
-  {
-    title: "Pendentes",
-    icon: TrendingUp,
-    href: "/tarefas",
-  },
-];
+import { KPICard } from "@/components/prototype/kpi-card";
+import { FunnelChart } from "@/components/prototype/funnel-chart";
+import { TaskList } from "@/components/prototype/task-list";
+import { ActivityFeed } from "@/components/prototype/activity-feed";
+import { Button } from "@/components/ui/button";
 
 export default async function DashboardPage() {
   const stats = await getDashboardStats();
-
-  const statsData = [
-    { value: stats.contacts, ...statCards[0] },
-    { value: stats.leads, ...statCards[1] },
-    { value: stats.tasks, ...statCards[2] },
-    { value: stats.pendingTasks, ...statCards[3] },
-  ];
-
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+    <div className="mx-auto max-w-7xl space-y-6">
+      <header className="flex flex-wrap gap-3 items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
-          <p className="text-muted-foreground">Visão geral do seu CRM</p>
+          <h1 className="text-2xl font-bold tracking-tight">Visão geral</h1>
+          <p className="text-sm text-muted-foreground">
+            Todos os períodos · {stats.contacts}{" "}
+            {stats.contacts === 1
+              ? "contato cadastrado"
+              : "contatos cadastrados"}
+          </p>
         </div>
+        <Button asChild>
+          <Link href="/pipeline">Abrir pipeline</Link>
+        </Button>
+      </header>
+      <div className="grid grid-cols-1 gap-4 min-[380px]:grid-cols-2 xl:grid-cols-4">
+        <KPICard
+          title="Leads"
+          value={stats.leads}
+          icon="group_add"
+          iconColor="primary"
+        />
+        <KPICard
+          title="Em negociação"
+          value={stats.pipelineValue.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL",
+          })}
+          icon="payments"
+          iconColor="secondary"
+        />
+        <KPICard
+          title="Conversão em vendas"
+          value={
+            stats.conversionRate === null
+              ? "—"
+              : stats.conversionRate.toLocaleString("pt-BR", {
+                  style: "percent",
+                  maximumFractionDigits: 1,
+                })
+          }
+          icon="auto_graph"
+          iconColor="success"
+        />
+        <KPICard
+          title="Tarefas pendentes"
+          value={stats.pendingTasks}
+          icon="schedule"
+          iconColor="tertiary"
+        />
       </div>
-
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {statsData.map((stat) => (
-          <Card key={stat.title}>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">
-                {stat.title}
-              </CardTitle>
-              <stat.icon className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{stat.value}</div>
-              <p className="text-xs text-muted-foreground">
-                Total cadastrado
-              </p>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="col-span-4">
-          <CardHeader>
-            <CardTitle>Leads Recentes</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm text-muted-foreground">
-              Lista dos leads mais recentes
-            </p>
-          </CardContent>
-        </Card>
-        <Card className="col-span-3">
-          <CardHeader>
-            <CardTitle>Próximas Tarefas</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm text-muted-foreground">
-              Tarefas pendentes para hoje
-            </p>
-          </CardContent>
-        </Card>
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 items-start">
+        <FunnelChart
+          title="Oportunidades por etapa"
+          subtitle="Participação no total de leads cadastrados"
+          stages={stats.stages}
+          footer={{ label: "Vendas ganhas", value: String(stats.won) }}
+        />
+        <div className="space-y-5">
+          <TaskList tasks={stats.tasks} />
+          <ActivityFeed notes={stats.notes} />
+        </div>
       </div>
     </div>
   );

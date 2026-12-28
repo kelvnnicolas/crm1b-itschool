@@ -1,103 +1,114 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { DialogFooter } from "@/components/ui/dialog";
-import { createLead } from "@/actions/leads";
+import { createLead, updateLead, deleteLead } from "@/actions/leads";
+import type { Tables } from "@/types/database.types";
 
-interface LeadFormDialogProps {
+type Props = {
+  lead?: Tables<"leads">;
   stages: { id: string; name: string }[];
-  contacts: { id: string; name: string; email: string | null }[];
-}
+  contacts: { id: string; name: string }[];
+  close: () => void;
+};
 
-export function LeadFormDialog({ stages, contacts }: LeadFormDialogProps) {
-  const router = useRouter();
-  const [error, setError] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setError(null);
-
-    const formData = new FormData(e.currentTarget);
-    const result = await createLead(formData);
-
-    if (result.error) {
-      setError(result.error);
-      setIsSubmitting(false);
-    } else {
-      router.refresh();
-    }
-  };
-
+export function LeadFormDialog({ lead, stages, contacts, close }: Props) {
+  const [error, setError] = useState("");
+  const [pending, start] = useTransition();
+  function submit(form?: FormData) {
+    start(async () => {
+      const result = form
+        ? lead
+          ? await updateLead(lead.id, form)
+          : await createLead(form)
+        : await deleteLead(lead!.id);
+      if (result.error) setError(result.error);
+      else close();
+    });
+  }
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form
+      className="space-y-4 text-sm"
+      onSubmit={(e) => {
+        e.preventDefault();
+        submit(new FormData(e.currentTarget));
+      }}
+    >
       {error && (
-        <div className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">
+        <p className="text-destructive" role="alert">
           {error}
-        </div>
+        </p>
       )}
-
-      <div className="space-y-2">
-        <Label htmlFor="title">Título *</Label>
-        <Input id="title" name="title" placeholder="Ex: Venda de curso Python" required />
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="value">Valor (R$)</Label>
+      <label className="grid gap-2">
+        Título
+        <Input name="title" required defaultValue={lead?.title} />
+      </label>
+      <label className="grid gap-2">
+        Valor (R$)
         <Input
-          id="value"
           name="value"
           type="number"
+          min="0"
           step="0.01"
-          placeholder="0,00"
-          defaultValue="0"
+          defaultValue={lead?.value ?? 0}
         />
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="stage_id">Etapa *</Label>
-        <Select name="stage_id" required>
-          <SelectTrigger>
-            <SelectValue placeholder="Selecione a etapa" />
-          </SelectTrigger>
-          <SelectContent>
-            {stages.map((stage) => (
-              <SelectItem key={stage.id} value={stage.id}>
-                {stage.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="contact_id">Contato (opcional)</Label>
-        <Select name="contact_id">
-          <SelectTrigger>
-            <SelectValue placeholder="Selecione um contato" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="">Nenhum</SelectItem>
-            {contacts.map((contact) => (
-              <SelectItem key={contact.id} value={contact.id}>
-                {contact.name} {contact.email && `(${contact.email})`}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
-      <DialogFooter>
-        <Button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Criando..." : "Criar Lead"}
+      </label>
+      <label className="grid gap-2">
+        Etapa
+        <select
+          className="border rounded-md p-2"
+          name="stage_id"
+          required
+          defaultValue={lead?.stage_id}
+        >
+          {stages.map((s) => (
+            <option key={s.id} value={s.id}>
+              {s.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="grid gap-2">
+        Contato
+        <select
+          className="border rounded-md p-2"
+          name="contact_id"
+          defaultValue={lead?.contact_id ?? ""}
+        >
+          <option value="">Nenhum</option>
+          {contacts.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div className="flex items-center gap-4">
+        <Button type="submit" disabled={pending}>
+          {lead ? "Salvar lead" : "Criar lead"}
         </Button>
-      </DialogFooter>
+        {lead && (
+          <>
+            <a
+              className="text-primary"
+              href={"/pipeline/" + lead.id + "/notas"}
+            >
+              Notas
+            </a>
+            <button
+              className="text-destructive ml-auto"
+              type="button"
+              disabled={pending}
+              onClick={() => {
+                if (confirm("Excluir este lead?")) submit();
+              }}
+            >
+              Excluir
+            </button>
+          </>
+        )}
+      </div>
     </form>
   );
 }

@@ -1,9 +1,9 @@
 "use server";
 
-import { createClient } from "@/lib/supabase/server";
+import { requireSession } from "@/lib/supabase/server";
 
 export async function getProfilesForSelect() {
-  const supabase = await createClient();
+  const { db: supabase } = await requireSession();
   const { data, error } = await supabase
     .from("profiles")
     .select("id, full_name")

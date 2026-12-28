@@ -1,28 +1,13 @@
-# Roadmap
+# Roteiro
 
-## FASE 1 - Foundation (Concluído)
-- Setup Next.js, shadcn/ui.
-- Estruturação de diretórios modulares.
-- Criação das bases de documentação.
+## Disponível
 
-## FASE 2 - Core CRM
-- Módulos de Contatos e Leads.
-- Pipeline em Kanban.
-- Tarefas, Atividades e Notas.
+Autenticação, contatos, pipeline, tarefas, notas, indicadores comerciais, isolamento por organização e testes automatizados.
 
-## FASE 3 - School Domain
-- Cursos e Turmas.
-- Gestão de Alunos e Matrículas.
-- Frequência.
+## Planejado
 
-## FASE 4 - Financeiro Simplificado
-- Gestão de Pagamentos.
+- Cursos, turmas, alunos, matrículas e frequência.
+- Configurações e gestão de membros pela interface.
+- Financeiro e indicadores acadêmicos.
 
-## FASE 5 - Dashboard
-- Gráficos e KPIs comerciais e acadêmicos.
-
-## FASE 6 - Polish
-- Revisão de Experiência (UX), validações, estados de erro (empty states).
-
-## FASE 7 - Deploy
-- Validação e publicação.
+Esses módulos ficam fora da navegação da versão atual.

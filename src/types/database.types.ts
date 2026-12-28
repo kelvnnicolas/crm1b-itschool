@@ -83,6 +83,7 @@ export type Database = {
           id: string
           name: string
           organization_id: string
+          outcome: string
           sort_order: number
         }
         Insert: {
@@ -90,6 +91,7 @@ export type Database = {
           id?: string
           name: string
           organization_id: string
+          outcome?: string
           sort_order: number
         }
         Update: {
@@ -97,6 +99,7 @@ export type Database = {
           id?: string
           name?: string
           organization_id?: string
+          outcome?: string
           sort_order?: number
         }
         Relationships: [
@@ -312,7 +315,10 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      pipeline_summary: {
+        Row: { id: string; name: string; sort_order: number; outcome: string; deals: number; amount: number }
+        Relationships: []
+      }
     }
     Functions: {
       get_current_user_org: { Args: never; Returns: string }
